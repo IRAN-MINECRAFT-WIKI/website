@@ -233,7 +233,24 @@ const orgLd = organizationJsonLd();
           a.appendChild(l);
         }
 
-        loadYektanet();
+        // DEFER: don't load the ad script during the critical path. Its
+        // <link rel=preload> blocks the window load event, which (before)
+        // kept the preloader visible for as long as the ad CDN took.
+        // Load it once the browser is idle instead — ads still render.
+        function deferYektanet() {
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(loadYektanet, { timeout: 3500 });
+          } else {
+            setTimeout(loadYektanet, 2000);
+          }
+        }
+        if (document.readyState === 'complete') {
+          deferYektanet();
+        } else {
+          window.addEventListener('DOMContentLoaded', deferYektanet);
+          // absolute fallback
+          setTimeout(loadYektanet, 5000);
+        }
         // On navigation: Yektanet auto-scans, just give it a moment
         document.addEventListener('astro:page-load', function () {
           setTimeout(function () {

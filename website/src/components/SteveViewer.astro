@@ -308,12 +308,13 @@ const BASE = import.meta.env.BASE_URL;
 </style>
 
 <script>
-  import { SkinViewer, IdleAnimation, WalkingAnimation, RunningAnimation } from 'skinview3d';
-
+  // skinview3d is imported DYNAMICALLY — the ~477KB bundle (with Three.js)
+  // is only fetched when the user actually scrolls to the Steve section.
   let viewer = null;
   let currentAnim = 'idle';
+  let SkinViewerCtor = null, IdleAnimationCtor = null, WalkingAnimationCtor = null, RunningAnimationCtor = null;
 
-  function initSteveViewer() {
+  async function initSteveViewer() {
     const canvas = document.getElementById('steveCanvas');
     const loading = document.getElementById('steveLoading');
     if (!canvas) return;
@@ -322,7 +323,16 @@ const BASE = import.meta.env.BASE_URL;
     if (viewer) return;
 
     try {
-      viewer = new SkinViewer({
+      // dynamic import — only downloads the bundle now (first time only)
+      if (!SkinViewerCtor) {
+        const mod = await import('skinview3d');
+        SkinViewerCtor = mod.SkinViewer;
+        IdleAnimationCtor = mod.IdleAnimation;
+        WalkingAnimationCtor = mod.WalkingAnimation;
+        RunningAnimationCtor = mod.RunningAnimation;
+      }
+
+      viewer = new SkinViewerCtor({
         canvas: canvas,
         width: canvas.clientWidth || 400,
         height: canvas.clientHeight || 500,
@@ -332,7 +342,7 @@ const BASE = import.meta.env.BASE_URL;
       });
 
       // Default animation: idle
-      viewer.animation = new IdleAnimation();
+      viewer.animation = new IdleAnimationCtor();
       viewer.autoRotate = true;
       viewer.autoRotateSpeed = 0.5;
 
@@ -347,9 +357,9 @@ const BASE = import.meta.env.BASE_URL;
           currentAnim = anim;
           animButtons.forEach((b) => b.classList.toggle('active', b === btn));
           if (viewer) {
-            if (anim === 'idle') viewer.animation = new IdleAnimation();
-            else if (anim === 'walk') viewer.animation = new WalkingAnimation();
-            else if (anim === 'run') viewer.animation = new RunningAnimation();
+            if (anim === 'idle') viewer.animation = new IdleAnimationCtor();
+            else if (anim === 'walk') viewer.animation = new WalkingAnimationCtor();
+            else if (anim === 'run') viewer.animation = new RunningAnimationCtor();
           }
         });
       });
@@ -553,24 +563,44 @@ const BASE = import.meta.env.BASE_URL;
     }
   }
 
-  // Respect reduced motion
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initSteveViewer);
-    } else {
-      initSteveViewer();
+  // ── LAZY INIT: only create the viewer when the canvas scrolls into view
+  //    (the Steve section is at the bottom of the page — loading the 477KB
+  //    skinview3d bundle + textures up front was wasting bandwidth) ──
+  let lazyStarted = false;
+  function lazyInit() {
+    if (lazyStarted) return;
+    lazyStarted = true;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    initSteveViewer();
+    if (reduce && viewer) viewer.autoRotate = false;
+  }
+
+  function watchForViewer() {
+    const canvas = document.getElementById('steveCanvas');
+    if (!canvas) {
+      // canvas not in DOM yet (astro page swap) — retry on next event
+      return;
     }
-    document.addEventListener('astro:page-load', initSteveViewer);
-  } else {
-    // Still init but disable auto-rotate
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', () => {
-        initSteveViewer();
-        if (viewer) viewer.autoRotate = false;
-      });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          // small delay so the critical path (item grid) finishes first
+          setTimeout(lazyInit, 200);
+        }
+      }, { rootMargin: '300px' });
+      io.observe(canvas);
     } else {
-      initSteveViewer();
-      if (viewer) viewer.autoRotate = false;
+      // fallback: init after idle
+      if ('requestIdleCallback' in window) requestIdleCallback(lazyInit, { timeout: 3000 });
+      else setTimeout(lazyInit, 1500);
     }
   }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', watchForViewer);
+  } else {
+    watchForViewer();
+  }
+  document.addEventListener('astro:page-load', watchForViewer);
 </script>

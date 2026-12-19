@@ -94,14 +94,21 @@
     function hide() {
       const el = document.getElementById('preloader');
       if (!el) return;
-      // Skip the long delay — just give one frame to render then hide.
-      setTimeout(() => el.classList.add('done'), 400);
+      if (el.classList.contains('done')) return;
+      // give one frame to paint, then hide
+      requestAnimationFrame(() => setTimeout(() => el.classList.add('done'), 300));
     }
 
-    if (document.readyState === 'complete') {
+    // Hide as soon as the DOM is parsed — NOT window.load. The load event
+    // waits for EVERY resource (slow analytics, third-party scripts), which
+    // kept the loading screen visible for many seconds after the page was
+    // actually usable.
+    if (document.readyState !== 'loading') {
       hide();
     } else {
-      window.addEventListener('load', hide);
+      document.addEventListener('DOMContentLoaded', hide);
     }
+    // hard fallback: never show the loader longer than 3s, no matter what
+    setTimeout(hide, 3000);
   })();
 </script>
