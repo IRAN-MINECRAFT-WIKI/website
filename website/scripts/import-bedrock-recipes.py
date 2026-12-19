@@ -43,6 +43,7 @@ COLOR_FA = {
     'pink': 'صورتی', 'gray': 'خاکستری', 'light-gray': 'خاکستری روشن',
     'cyan': 'فیروزه‌ای', 'purple': 'بنفش', 'blue': 'آبی',
     'brown': 'قهوه‌ای', 'green': 'سبز', 'red': 'قرمز', 'black': 'سیاه',
+    'silver': 'خاکستری روشن',
 }
 
 WOOD_FA = {
@@ -255,6 +256,63 @@ FA_DICT = {
     'deepslate-emerald-ore': 'سنگ معدن زمرد دپ‌اسلیت', 'deepslate-lapis-ore': 'سنگ معدن لاجورد دپ‌اسلیت',
     'deepslate-redstone-ore': 'سنگ معدن رداستون دپ‌اسلیت',
     'nether-gold-ore': 'سنگ معدن طلا ندر', 'ancient-debris-ore': 'خرابه‌های باستانی',
+    # ── ingots / smelting outputs ──
+    'gold-ingot': 'شمش طلا', 'iron-ingot': 'شمش آهن', 'copper-ingot': 'شمش مس',
+    'netherite-scrap': 'قطعه نادریتی', 'charcoal': 'زغال چوب',
+    'glass': 'شیشه', 'smooth-stone': 'سنگ صیقلی', 'normal-stone': 'سنگ',
+    # ── brick families (singular bases for slab/stairs/wall) ──
+    'stone-brick': 'آجر سنگی', 'red-nether-brick': 'آجر ندر قرمز',
+    'end-stone-brick': 'آجر سنگ اِند', 'end-brick': 'آجر سنگ اِند',
+    'mossy-stone-brick': 'آجر سنگی خزه‌دار', 'polished-blackstone-brick': 'آجر بلاک‌استون صیقلی',
+    'deepslate-brick': 'آجر دپ‌اسلیت', 'deepslate-tile': 'کاشی دپ‌اسلیت',
+    'tuff-brick': 'آجر تاف', 'mud-brick': 'آجر گِل', 'prismarine-brick': 'آجر پریسمارین',
+    'cinnabar-brick': 'آجر سینابار', 'sulfur-brick': 'آجر گوگرد',
+    # ── cracked / chiseled ──
+    'cracked-deepslate-bricks': 'آجرهای دپ‌اسلیت ترک‌خورده',
+    'cracked-deepslate-tiles': 'کاشی‌های دپ‌اسلیت ترک‌خورده',
+    'cracked-nether-bricks': 'آجرهای ندر ترک‌خورده',
+    'cracked-polished-blackstone-bricks': 'آجرهای بلاک‌استون صیقلی ترک‌خورده',
+    'chiseled-deepslate': 'دپ‌اسلیت کنده‌کاری‌شده',
+    'chiseled-polished-blackstone': 'بلاک‌استون صیقلی کنده‌کاری‌شده',
+    'chiseled-nether-bricks': 'آجرهای ندر کنده‌کاری‌شده',
+    'chiseled-sulfur': 'گوگرد کنده‌کاری‌شده',
+    'chiseled-quartz-block': 'بلوک کوارتز کنده‌کاری‌شده',
+    'exposed-chiseled-copper': 'مس کنده‌کاری‌شده هواخورده',
+    'weathered-chiseled-copper': 'مس کنده‌کاری‌شده فرسوده',
+    'oxidized-chiseled-copper': 'مس کنده‌کاری‌شده اکسیدشده',
+    # ── waxed copper ──
+    'waxed-cut-copper': 'مس برش‌خورده موم‌اندود',
+    'waxed-exposed-cut-copper': 'مس برش‌خورده هواخورده موم‌اندود',
+    'waxed-weathered-cut-copper': 'مس برش‌خورده فرسوده موم‌اندود',
+    'waxed-oxidized-cut-copper': 'مس برش‌خورده اکسیدشده موم‌اندود',
+    # ── misc blocks ──
+    'crimson-hyphae': 'هایفای کریمسون', 'warped-hyphae': 'هایفای وارپد',
+    'stripped-crimson-hyphae': 'هایفای کریمسون لخت‌شده',
+    'stripped-warped-hyphae': 'هایفای وارپد لخت‌شده',
+    'beehive': 'کندوی زنبور', 'blue-ice': 'یخ آبی',
+    'chiseled-bookshelf': 'کتابخانه‌ی کنده‌کاری‌شده', 'crafter': 'کرافتر (سازنده خودکار)',
+    'decorated-pot': 'گلدان تزئین‌شده', 'dried-ghast': 'غاست خشک‌شده',
+    'glow-item-frame': 'قاب آیتم درخشان', 'lit-pumpkin': 'کدوی روشن (جک‌او‌لنترن)',
+    'magma': 'بلوک ماگما', 'muddy-mangrove-roots': 'ریشه‌های گِلی حرا',
+    'noteblock': 'بلوک نت', 'pale-moss-carpet': 'فرش خزه‌ی کم‌رنگ',
+    'polished-basalt': 'بازالت صیقلی', 'smooth-basalt': 'بازالت صیقلی',
+    'scaffolding': 'داربست', 'snow-layer': 'لایه برف', 'straw-bed': 'تخت کاهی',
+    'tinted-glass': 'شیشه‌ی دودی', 'honeycomb-block': 'بلوک لانه زنبور',
+    'melon-block': 'هندوانه', 'nether-brick-fence': 'حصار آجر ندر',
+    'purpur': 'پرپر', 'purpur-pillar': 'ستون پرپر',
+    'polished-blackstone-button': 'دکمه‌ی بلاک‌استون صیقلی',
+    'polished-blackstone-pressure-plate': 'صفحه‌ی فشار بلاک‌استون صیقلی',
+    'moss-carpet': 'فرش خزه',
+    # ── minecarts / basics ──
+    'minecart-with-chest': 'واگن صندوق‌دار', 'minecart-with-hopper': 'واگن قیف‌دار',
+    'minecart-with-tnt': 'واگن تی‌ان‌تی', 'bed': 'تخت', 'furnace': 'کوره',
+    'crafting-table': 'میز کار', 'empty-map': 'نقشه‌ی خالی',
+    'trapdoor': 'درب تله', 'fence-gate': 'دروازه‌ی حصار',
+    # ── banner patterns ──
+    'creeper-banner-pattern': 'الگوی پرچم کرپر',
+    'flower-banner-pattern': 'الگوی پرچم گل',
+    'skull-banner-pattern': 'الگوی پرچم جمجمه',
+    'mojang-banner-pattern': 'الگوی پرچم موجانگ',
 }
 
 def fa(slug):
@@ -328,6 +386,7 @@ def fa(slug):
             return f'زره‌ی ناتیلوس {MATERIAL_ADJ_FA[mat]}'
     # generic suffixes
     SUFFIX_FA = [
+        ('-pressure-plate', 'صفحه‌ی فشار '), ('-button', 'دکمه‌ی '),
         ('-stairs', 'پله‌ی '), ('-slab', 'تخته‌ی نازک '), ('-wall', 'دیوار '),
         ('-bricks', 'آجرهای '), ('-brick', 'آجر '), ('-block', 'بلوک '),
         ('-door', 'درب '), ('-trapdoor', 'درب تله '),
@@ -337,7 +396,7 @@ def fa(slug):
             base = s[:-len(suf)]
             if base in FA_DICT:
                 return fa_word + FA_DICT[base]
-            return fa_word + base.replace('-', ' ')
+            return fa_word + fa(base)  # recurse (handles colored/wood bases)
     # blocks: {thing}-block
     if s.endswith('-ore'):
         base = s[:-4]
@@ -404,6 +463,10 @@ def main():
     with open(os.path.join(DATA, 'crafting-recipes.json')) as f:
         site = json.load(f)
     site_recipes = site['recipes']
+
+    # ── drop station recipes from previous runs — regenerated below ──
+    station_before = sum(1 for r in site_recipes if r.get('station'))
+    site_recipes = [r for r in site_recipes if not r.get('station')]
     site_by_id = {r['id']: r for r in site_recipes}
 
     # texture slug set (exact filenames on disk)
@@ -434,6 +497,7 @@ def main():
                   'FireworksRecipe', 'ShieldRecipe', 'UserDataShapelessRecipe'}
 
     candidates = []  # (station, output_slug, recipe, score)
+    furnace_all_inputs = {}  # output_slug -> {input_slug: score} (furnace+blast+smoker)
     unmatched_ing = {}
 
     def station_of(r):
@@ -504,6 +568,12 @@ def main():
                     unmatched_ing[i['name'].replace('minecraft:', '')] = unmatched_ing.get(i['name'].replace('minecraft:', ''), 0) + 1
             continue
         candidates.append((station, out, r, score(r, results[0]['name'], station)))
+        # collect EVERY valid input for furnace-family recipes (multi-input support)
+        if station == 'furnace':
+            ing0 = resolve(r['ingredients'][0]['name'])
+            if ing0:
+                fis = furnace_all_inputs.setdefault(out, {})
+                fis[ing0] = max(fis.get(ing0, 0), score(r, results[0]['name'], station))
 
     # ── dedupe: best recipe per (station, output) ──
     best = {}
@@ -568,17 +638,28 @@ def main():
             entry['description'] = f'{name_fa} — ساخت در میز کار با {ings_fa}.'
         elif station == 'furnace':
             inp = resolve(r['ingredients'][0]['name'])
+            # all valid inputs for this output (ore / deepslate ore / raw item ...)
+            fis = furnace_all_inputs.get(out_slug, {})
+            others = [s2 for s2 in sorted(fis, key=lambda k: -fis[k]) if s2 != inp]
+            inputs = [inp] + others
             entry['station'] = 'furnace'
             entry['input'] = inp
-            inp_fa = fa(inp)
+            entry['inputs'] = inputs
+            entry['inputFa'] = fa(inp)
+            inp_fa = '، '.join(fa(i2) for i2 in inputs[:3])
+            if len(inputs) > 3:
+                inp_fa += ' و…'
+            entry['aliases'] = list(dict.fromkeys(entry['aliases'] + [fa(i2) for i2 in inputs] + inputs))
             if entry['category'] == 'food':
                 entry['description'] = f'{name_fa} — با پختن {inp_fa} در کوره (یا دودی‌ساز، دوبرابر سریع‌تر).'
             else:
-                entry['description'] = f'{name_fa} — با ذوب کردن {inp_fa} در کوره (یا کوره‌ی ذوب).'
+                entry['description'] = f'{name_fa} — با ذوب کردن {inp_fa} در کوره (یا کوره‌ی ذوب، دوبرابر سریع‌تر).'
         elif station == 'stonecutter':
             inp = resolve(r['ingredients'][0]['name'])
             entry['station'] = 'stonecutter'
             entry['input'] = inp
+            entry['inputFa'] = fa(inp)
+            entry['aliases'] = list(dict.fromkeys(entry['aliases'] + [fa(inp), inp]))
             entry['description'] = f'{name_fa} — با برش {fa(inp)} در سنگ‌بر؛ مصرف مواد کمتر از میز کار.'
         elif station == 'smithing':
             ings = [resolve(i['name']) for i in r.get('ingredients', []) if i.get('name')]
@@ -637,7 +718,56 @@ def main():
                 fixed_names.append(r['id'])
             r['category'] = new_cat
 
-    # ── merge: existing first, then new ──
+    # ── refresh stale auto-generated English names from older import runs ──
+    def is_untranslated(s):
+        return bool(s) and sum(1 for c in s if ord(c) > 0x600) < len(s) / 2
+
+    def grid_summary_fa(grid):
+        counts, order = {}, []
+        for row in (grid or []):
+            for s2 in row:
+                if not s2:
+                    continue
+                if s2 not in counts:
+                    order.append(s2)
+                    counts[s2] = 0
+                counts[s2] += 1
+        parts = []
+        for s2 in order:
+            n = counts[s2]
+            parts.append(f'{fa_num(n)} {fa(s2)}' if n > 1 else fa(s2))
+        return ' + '.join(parts)
+
+    refreshed_names = []
+    for r in site_recipes:
+        nf = r.get('nameFa', '')
+        out_slug = r.get('output', {}).get('item')
+        if is_untranslated(nf) and out_slug:
+            new_name = fa(out_slug)
+            if new_name and not is_untranslated(new_name) and new_name != nf:
+                r['nameFa'] = new_name
+                r['aliases'] = [new_name if a == nf else a for a in r.get('aliases', [])]
+                if new_name not in r['aliases']:
+                    r['aliases'].insert(0, new_name)
+                # rebuild auto-generated description with the fixed name
+                if r.get('description', '').startswith(nf) and r.get('grid'):
+                    summ = grid_summary_fa(r['grid'])
+                    if summ:
+                        r['description'] = f'{new_name} — ساخت در میز کار با {summ}.'
+                refreshed_names.append(r['id'])
+
+    # ── merge: existing first, then new (station-sorted for browse UX) ──
+    def station_sort_key(e):
+        st = e.get('station') or 'crafting'
+        if st == 'furnace':
+            return (1, 0 if e.get('category') == 'food' else 1, e.get('nameFa', ''))
+        if st == 'stonecutter':
+            return (2, e.get('input', ''), e.get('nameFa', ''))
+        if st == 'smithing':
+            return (3, e.get('nameFa', ''))
+        return (0, e.get('nameFa', ''))
+    new_recipes.sort(key=station_sort_key)
+
     merged = site_recipes + new_recipes
 
     site['recipes'] = merged
@@ -652,6 +782,7 @@ def main():
     print(f'  new smithing: {stats["smithing"]}')
     print(f'  grids fixed on existing recipes: {len(fixed_grids)}')
     print(f'  legacy tool names/categories fixed: {len(fixed_names)}')
+    print(f'  stale English names refreshed: {len(refreshed_names)}')
     print(f'  netherite recipes converted to smithing: {len(replaced)}: {replaced}')
     if unmatched_ing:
         top = sorted(unmatched_ing.items(), key=lambda kv: -kv[1])[:15]

@@ -40,7 +40,7 @@ const blockItems = fs.existsSync(blocksDir)
 export const GET: APIRoute = async () => {
   const payload = {
     // bump when the dataset changes so clients refresh their localStorage cache
-    v: 4,
+    v: 5,
     recipes: recipesJson.recipes,
     itemIcons: (recipesJson as any).itemIcons || {},
     items: allItems,

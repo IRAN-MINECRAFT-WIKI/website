@@ -304,7 +304,7 @@ const recipeTotal = recipes.length;
     'use strict';
 
     var DATA_URL = BASE + 'data/crafting-data.json';
-    var CACHE_KEY = 'mb_craft_data_v4';
+    var CACHE_KEY = 'mb_craft_data_v5';
 
     // ── DOM refs ──────────────────────────────────────────────
     var searchInput = document.getElementById('craftingSearch');
@@ -329,6 +329,12 @@ const recipeTotal = recipes.length;
     var craft3DWrap = document.getElementById('craft3DWrap');
 
     var STATION_FA = { crafting: 'میز کار', furnace: 'کوره', stonecutter: 'سنگ‌بر', smithing: 'آهنگری' };
+
+    // slug -> Persian name (built from recipe data at boot)
+    var faBySlug = {};
+    function faNameOf(slug) {
+      return faBySlug[slug] || String(slug || '').replace(/-/g, ' ');
+    }
 
     // ── state ─────────────────────────────────────────────────
     var recipes = [];
@@ -362,7 +368,7 @@ const recipeTotal = recipes.length;
         var cached = localStorage.getItem(CACHE_KEY);
         if (cached) {
           var d = JSON.parse(cached);
-          if (d && d.v === 4 && d.recipes && d.recipes.length) {
+          if (d && d.v === 5 && d.recipes && d.recipes.length) {
             cb(d); return;
           }
         }
@@ -393,26 +399,48 @@ const recipeTotal = recipes.length;
     }
 
     // ── render the full item grid (client-side) ───────────────
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+    }
+    // station tile = one RECIPE (output icon + tiny input badge)
+    function stationTileHtml(r) {
+      var out = r.output.item;
+      var inFa = r.inputFa || '';
+      var badge = r.input
+        ? '<span class="tile-input-badge" aria-hidden="true">' + iconHtml(r.input, itemIcons[r.input], 16) + '</span>'
+        : '';
+      var title = r.nameFa + (inFa ? ' — ورودی: ' + inFa : '') + ' (' + (r.nameEn || '') + ')';
+      return '<button class="item-icon-btn station-tile" data-item-name="' + esc(out) +
+        '" data-recipe-id="' + esc(r.id) + '" data-has-recipe="true" data-recipe-name="' + esc(r.nameFa) +
+        '" title="' + esc(title) + '" draggable="true" type="button">' +
+        iconHtml(out, itemIcons[out], 24) + badge + '</button>';
+    }
     function renderGrid() {
-      if (!recipeList || !items.length) return;
+      if (!recipeList) return;
       var html = [];
-      for (var i = 0; i < items.length; i++) {
-        var it = items[i];
-        if (activeStation !== 'all') {
-          // only items whose PRIMARY recipe matches the active station
-          var pr = byId[it.recipeId];
-          if (!pr || (pr.station || 'crafting') !== activeStation) continue;
+      if (activeStation !== 'all') {
+        // list EVERY recipe of this station — not just items whose primary
+        // recipe matches (fixes stonecutter/furnace tabs hiding most recipes)
+        for (var i = 0; i < recipes.length; i++) {
+          var rr = recipes[i];
+          if ((rr.station || 'crafting') !== activeStation) continue;
+          html.push(stationTileHtml(rr));
         }
-        var r = byId[it.recipeId];
-        var title = r ? (r.nameFa + ' — ' + (r.nameEn || '')) : it.name;
-        html.push(
-          '<button class="item-icon-btn' + (it.hasRecipe ? '' : ' no-recipe') +
-          '" data-item-name="' + it.name + '" data-recipe-id="' + (it.recipeId || '') +
-          '" data-has-recipe="' + it.hasRecipe + '" data-recipe-name="' + (r ? r.nameFa : it.name) +
-          '" title="' + title.replace(/"/g, '') + '" draggable="true" type="button">' +
-          iconHtml(it.name, itemIcons[it.name], 24) +
-          '</button>'
-        );
+      } else {
+        if (!items.length) return;
+        for (var i2 = 0; i2 < items.length; i2++) {
+          var it = items[i2];
+          var r2 = byId[it.recipeId];
+          var title = r2 ? (r2.nameFa + ' — ' + (r2.nameEn || '')) : it.name;
+          html.push(
+            '<button class="item-icon-btn' + (it.hasRecipe ? '' : ' no-recipe') +
+            '" data-item-name="' + esc(it.name) + '" data-recipe-id="' + esc(it.recipeId || '') +
+            '" data-has-recipe="' + it.hasRecipe + '" data-recipe-name="' + esc(r2 ? r2.nameFa : it.name) +
+            '" title="' + esc(title) + '" draggable="true" type="button">' +
+            iconHtml(it.name, itemIcons[it.name], 24) +
+            '</button>'
+          );
+        }
       }
       recipeList.innerHTML = html.join('');
       bindGridEvents();
@@ -484,9 +512,21 @@ const recipeTotal = recipes.length;
       var out = recipe.output;
       var html = '';
       if (st === 'furnace') {
+        var mainIn = recipe._curInput || recipe.input;
+        var inputs = (recipe.inputs && recipe.inputs.length) ? recipe.inputs : [recipe.input];
+        var chips = '';
+        if (inputs.length > 1) {
+          chips = '<div class="st2d-input-chips" role="group" aria-label="ورودی‌های جایگزین">' +
+            inputs.map(function (inp) {
+              var on = inp === mainIn;
+              return '<button class="st2d-chip' + (on ? ' on' : '') + '" data-inp="' + esc(inp) +
+                '" type="button" title="' + esc(faNameOf(inp)) + '">' +
+                iconHtml(inp, itemIcons[inp], 20) + '</button>';
+            }).join('') + '</div>';
+        }
         html = '<div class="st2d-furnace">' +
           '<div class="st2d-col">' +
-            slotHtml(recipe.input, 1, 'st2d-input') +
+            slotHtml(mainIn, 1, 'st2d-input') +
             '<div class="st2d-flame" aria-hidden="true">' +
               '<svg width="22" height="26" viewBox="0 0 22 26"><path d="M11 1C13 6 18 8 18 15a7 7 0 0 1-14 0c0-3 1.5-5 3-7 .5 2 1.5 3 3 4C10 8 10 4 11 1z" fill="#e8762c" stroke="#8a3c10" stroke-width="1"/></svg>' +
             '</div>' +
@@ -494,8 +534,10 @@ const recipeTotal = recipes.length;
           '</div>' +
           arrowHtml() +
           slotHtml(out.item, out.count, 'st2d-out') +
-        '</div>';
-        if (st2dNote) st2dNote.textContent = 'سوخت: هر ماده‌ی سوختی کار می‌کنه (زغال، چوب، لائووا…). دودی‌ساز/کوره‌ی ذوب دوبرابر سریع‌تره.';
+        '</div>' + chips;
+        var foodNote = recipe.category === 'food' ? 'دودی‌ساز' : 'کوره‌ی ذوب';
+        if (st2dNote) st2dNote.textContent = 'سوخت: هر ماده‌ی سوختی کار می‌کنه (زغال، چوب، لائووا…). ' + foodNote + ' دوبرابر سریع‌تره.' +
+          (inputs.length > 1 ? ' ورودی‌های دیگه هم قابل استفاده‌ان — روی آیکون‌های کوچیک کلیک کن.' : '');
       } else if (st === 'stonecutter') {
         html = '<div class="st2d-cutter">' +
           slotHtml(recipe.input, 1, 'st2d-input') +
@@ -519,7 +561,16 @@ const recipeTotal = recipes.length;
         '</div>';
         if (st2dNote) st2dNote.textContent = 'میز آهنگری: قالب ارتقا + آیتم پایه + ماده‌ی ارتقا. آیتم پایه انچانت‌هاش حفظ می‌شه.';
       }
-      if (st2dPanel) st2dPanel.innerHTML = html;
+      if (st2dPanel) {
+        st2dPanel.innerHTML = html;
+        // furnace input-variant chips (ore / deepslate / raw forms)
+        st2dPanel.querySelectorAll('.st2d-chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            recipe._curInput = chip.getAttribute('data-inp');
+            buildStationPanel(recipe);
+          });
+        });
+      }
       if (st2dTitle) st2dTitle.textContent = STATION_FA[st] || '';
     }
 
@@ -870,6 +921,7 @@ const recipeTotal = recipes.length;
         byId[r.id] = r;
         var oi = r.output && r.output.item;
         if (oi) { (byOutput[oi] = byOutput[oi] || []).push(r); }
+        if (r.nameFa) { if (oi) faBySlug[oi] = r.nameFa; if (r.input) faBySlug[r.input] = r.inputFa || faBySlug[r.input]; }
       });
 
       // expose mob drops for the 3D module
@@ -1539,6 +1591,51 @@ const recipeTotal = recipes.length;
   .item-icon-btn .emoji-icon { font-size: 1rem; line-height: 1; }
   .item-icon-btn.no-recipe { opacity: 0.6; }
   .item-icon-btn.no-recipe:hover { opacity: 1; }
+  /* station tiles: tiny input badge (furnace/stonecutter input item) */
+  .tile-input-badge {
+    position: absolute;
+    bottom: -2px;
+    left: -2px;
+    width: 15px;
+    height: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 10, 20, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .tile-input-badge img { width: 12px !important; height: 12px !important; }
+  .tile-input-badge .emoji-icon { font-size: 0.55rem !important; }
+  /* furnace alt-input chips */
+  .st2d-input-chips {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .st2d-chip {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .st2d-chip:hover { border-color: var(--grass-2, #7cc84a); transform: translateY(-2px); }
+  .st2d-chip.on {
+    border-color: var(--grass-2, #7cc84a);
+    background: rgba(123, 197, 92, 0.2);
+    box-shadow: 0 0 5px rgba(123, 197, 92, 0.35);
+  }
   .item-icon-btn[data-has-recipe="true"]::after {
     content: '';
     position: absolute;
