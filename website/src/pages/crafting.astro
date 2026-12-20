@@ -293,6 +293,21 @@ const recipeTotal = recipes.length;
       <SteveViewer />
     </div>
   </section>
+
+  <!-- CTA: request a recipe -->
+  <a
+    class="craft-cta-banner"
+    href="https://github.com/IRAN-MINECRAFT-WIKI/website/issues/new?template=recipe-request.yml"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <span class="craft-cta-icon" aria-hidden="true">⛏️</span>
+    <div>
+      <strong>رسپی یا آیتمی جا افتاده؟</strong>
+      <span class="craft-cta-sub">درخواست بده تا به دیتابیس کرافت اضافه شود</span>
+    </div>
+    <span class="craft-cta-arrow" aria-hidden="true">←</span>
+  </a>
 </BaseLayout>
 
 <!-- ═══ MAIN APP SCRIPT (fetch-based, cached) ═══
@@ -1675,4 +1690,24 @@ const recipeTotal = recipes.length;
   @media (prefers-reduced-motion: reduce) {
     .st2d-arrow svg, .st2d-blade, .st2d-flame, .recipe-info, .st2d-slot { animation: none; }
   }
+
+  .craft-cta-banner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 1080px;
+    margin: 1.5rem auto 0;
+    background: rgba(232, 163, 61, 0.08);
+    border: 2px dashed rgba(232, 163, 61, 0.4);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    text-decoration: none;
+    color: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.15s ease;
+  }
+  .craft-cta-banner:hover { border-color: var(--craft-orange, #e8a33d); }
+  .craft-cta-icon { font-size: 1.8rem; }
+  .craft-cta-sub { display: block; font-size: 0.8rem; opacity: 0.75; margin-top: 0.2rem; }
+  .craft-cta-arrow { margin-inline-start: auto; font-weight: 700; }
 </style>

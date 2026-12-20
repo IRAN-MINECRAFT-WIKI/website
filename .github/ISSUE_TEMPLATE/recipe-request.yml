@@ -1,0 +1,41 @@
+name: "⛏️ درخواست آیتم یا رسپی کرافت"
+description: "یک آیتم، بلوک یا رسپی کرافت را درخواست بده تا به دیتابیس کرافت اضافه شود"
+labels: ["crafting-request", "community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## ⛏️ دیتابیس کرافت ماین‌بد را کامل‌تر کن!
+        اسم آیتم یا رسپی مورد نظرت را بنویس تا آن را به [دیتابیس کرافت](https://iran-minecraft-wiki.github.io/website/crafting) اضافه کنیم.
+  - type: dropdown
+    id: request-type
+    attributes:
+      label: "نوع درخواست"
+      options:
+        - "آیتم یا بلوک جدید"
+        - "رسپی کرافت ناقص یا غلط"
+        - "رسپی سنگ‌تراش (Stonecutter)"
+        - "رسپی ذوب (Smelting)"
+        - "دیگر"
+    validations:
+      required: true
+  - type: input
+    id: item-name
+    attributes:
+      label: "نام آیتم / بلوک"
+      description: "نام فارسی یا انگلیسی — مثلاً Beacon یا مناره"
+      placeholder: "مثلاً Respawn Anchor"
+    validations:
+      required: true
+  - type: input
+    id: page-url
+    attributes:
+      label: "لینک صفحه مربوطه (اختیاری)"
+      description: "اگر این درخواست درباره یک صفحه خاص از سایت است، لینکش را بگذار"
+  - type: textarea
+    id: details
+    attributes:
+      label: "توضیحات"
+      description: "چه چیزی باید اضافه یا اصلاح شود؟ اگر مواد لازم رسپی را می‌دانی بنویس"
+    validations:
+      required: true

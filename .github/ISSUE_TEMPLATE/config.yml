@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "💬 جست‌وجوی مشکلات تکراری"
+    url: https://github.com/IRAN-MINECRAFT-WIKI/website/issues
+    about: "قبل از ثبت گزارش، بررسی کن مشابه آن قبلاً گزارش نشده باشد."

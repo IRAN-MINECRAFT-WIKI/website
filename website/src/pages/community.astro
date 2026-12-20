@@ -1,0 +1,273 @@
+---
+/**
+ * /community — مرکز بازخورد و مشارکت کاربران MineBed
+ *
+ * محور سوم برنامه رشد: دلیلی بساز که کاربران برگردند.
+ * هر فرم به یک GitHub Issue Form وصل است؛ یعنی بدون بک‌اند،
+ * همه پیشنهادها در ریپوی گیت‌هاب ثبت و قابل رأی‌گیری (👍) می‌شوند.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import StructuredData from '@components/StructuredData.astro';
+import { breadcrumbJsonLd } from '@/lib/seo';
+
+const BASE = import.meta.env.BASE_URL;
+const base = (p: string) => (p.startsWith('/') ? `${BASE}${p.slice(1)}` : `${BASE}${p}`);
+
+const breadcrumb = [
+  { name: 'خانه', url: base('/') },
+  { name: 'بازخورد و مشارکت', url: base('/community') },
+];
+const ldBread = breadcrumbJsonLd(breadcrumb);
+
+const REPO = 'https://github.com/IRAN-MINECRAFT-WIKI/website/issues/new';
+
+const actions = [
+  {
+    icon: '🌱',
+    title: 'پیشنهاد سید',
+    desc: 'یک سید جالب پیدا کردی؟ ثبتش کن تا با اسم تو در صفحه سیدها منتشر شود.',
+    href: `${REPO}?template=seed-submission.yml`,
+    cta: 'ثبت سید',
+    color: 'seed',
+  },
+  {
+    icon: '⛏️',
+    title: 'درخواست آیتم یا رسپی',
+    desc: 'رسپی یا آیتمی در دیتابیس کرافت نیست؟ بگو تا اضافه یا اصلاحش کنیم.',
+    href: `${REPO}?template=recipe-request.yml`,
+    cta: 'ثبت درخواست',
+    color: 'craft',
+  },
+  {
+    icon: '🐞',
+    title: 'گزارش اطلاعات اشتباه',
+    desc: 'اشتباهی، ترجمه بدی یا عدد غلطی دیدی؟ گزارش بده تا سریع اصلاح شود.',
+    href: `${REPO}?template=wrong-info.yml`,
+    cta: 'ثبت گزارش',
+    color: 'bug',
+  },
+  {
+    icon: '🗳️',
+    title: 'رأی به قابلیت بعدی',
+    desc: 'نظرت تعیین می‌کند بعدی چه ساخته شود. پیشنهادهای با رأی بیشتر اول اجرا می‌شوند.',
+    href: `${REPO}?template=feature-vote.yml`,
+    cta: 'ثبت رأی',
+    color: 'vote',
+  },
+];
+
+const steps = [
+  { n: '۱', icon: '📝', title: 'ثبت می‌کنی', desc: 'فرم را پر می‌کنی و پیشنهادت به‌صورت عمومی در گیت‌هاب ثبت می‌شود.' },
+  { n: '۲', icon: '👀', title: 'بررسی می‌کنیم', desc: 'تیم ماین‌بد درخواست را می‌خواند و اهلش را با تست چک می‌کند.' },
+  { n: '۳', icon: '🚀', title: 'منتشر می‌شود', desc: 'درخواست تاییدشده در سایت اعمال می‌شود و اسمت می‌ماند.' },
+];
+
+const benefits = [
+  { icon: '🏆', text: 'اسم کشف‌کننده سیدها و اصلاح‌کننده‌ها ثبت می‌شود' },
+  { icon: '⚡', text: 'قبل از همه از قابلیت‌های جدید استفاده می‌کنی' },
+  { icon: '🎮', text: 'ماین‌بد دقیقاً همان چیزی می‌شود که بازیکن‌های فارسی لازم دارند' },
+];
+---
+
+<BaseLayout
+  path="/community"
+  title="بازخورد و مشارکت | ماین‌بد — مرجع فارسی ماینکرفت بدراک"
+  description="پیشنهاد سید، درخواست رسپی کرافت، گزارش اطلاعات اشتباه و رأی‌گیری برای قابلیت‌های بعدی ماین‌بد. ماین‌بد با کمک بازیکن‌های فارسی ساخته می‌شود."
+>
+  <Breadcrumbs items={breadcrumb} />
+  <StructuredData data={ldBread} />
+
+  <main class="community-page">
+    <!-- ═══ HERO ═══ -->
+    <section class="community-hero mc-panel">
+      <span class="hero-badge" aria-hidden="true">🤝</span>
+      <h1>ماین‌بد با کمک <strong>تو</strong> بهتر می‌شود</h1>
+      <p class="hero-sub">
+        هر پیشنهاد، اصلاح و ایده‌ای که اینجا ثبت می‌شود مستقیم وارد کار تیم می‌شود.
+        هدف ما ساختن دقیق‌ترین و کاربردی‌ترین ابزار فارسی برای ماینکرفت بدراک است —
+        و این فقط با کمک بازیکن‌های واقعی ممکن می‌شود.
+      </p>
+    </section>
+
+    <!-- ═══ ACTION CARDS ═══ -->
+    <section class="action-grid" aria-label="راه‌های مشارکت">
+      {actions.map((a) => (
+        <a class={`action-card action-${a.color}`} href={a.href} target="_blank" rel="noopener noreferrer">
+          <span class="action-icon" aria-hidden="true">{a.icon}</span>
+          <h2>{a.title}</h2>
+          <p>{a.desc}</p>
+          <span class="action-cta">{a.cta} ←</span>
+        </a>
+      ))}
+    </section>
+
+    <!-- ═══ HOW IT WORKS ═══ -->
+    <section class="mc-panel steps-panel" aria-label="فرایند بررسی">
+      <h2>بعد از ثبت پیشنهاد چه می‌شود؟</h2>
+      <div class="steps-row">
+        {steps.map((s) => (
+          <div class="step">
+            <div class="step-num" aria-hidden="true">{s.n}</div>
+            <span class="step-icon" aria-hidden="true">{s.icon}</span>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ═══ BENEFITS ═══ -->
+    <section class="mc-panel benefits-panel" aria-label="چرا مشارکت کنیم">
+      <h2>چرا مشارکت کنی؟</h2>
+      <ul class="benefit-list">
+        {benefits.map((b) => (
+          <li><span aria-hidden="true">{b.icon}</span> {b.text}</li>
+        ))}
+      </ul>
+      <p class="vote-hint">
+        💡 به پیشنهادهای دیگران هم می‌توانی در بخش
+        <a href="https://github.com/IRAN-MINECRAFT-WIKI/website/issues?q=label%3Afeature-vote" target="_blank" rel="noopener noreferrer">Issues گیت‌هاب</a>
+        با 👍 رأی بدهی.
+      </p>
+    </section>
+
+    <!-- ═══ CHANGELOG LINK ═══ -->
+    <a class="changelog-banner" href={base('/changelog')}>
+      <span aria-hidden="true">📜</span>
+      <div>
+        <strong>تغییرات و آپدیت‌های ماین‌بد</strong>
+        <span class="changelog-sub">ببین آخرین قابلیت‌ها و اصلاحات چه بوده‌اند</span>
+      </div>
+      <span class="changelog-arrow" aria-hidden="true">←</span>
+    </a>
+  </main>
+</BaseLayout>
+
+<style>
+  .community-page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1rem 1rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .community-hero {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+  }
+  .hero-badge {
+    font-size: 3rem;
+    display: inline-block;
+    margin-bottom: .5rem;
+  }
+  .community-hero h1 {
+    font-size: 1.8rem;
+    margin: 0 0 .75rem;
+  }
+  .community-hero h1 strong { color: var(--primary, #7ac74f); }
+  .hero-sub {
+    max-width: 640px;
+    margin: 0 auto;
+    opacity: .85;
+    line-height: 1.9;
+    font-size: .95rem;
+  }
+
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1rem;
+  }
+  .action-card {
+    background: rgba(255, 255, 255, .04);
+    border: 2px solid rgba(255, 255, 255, .08);
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .action-card:hover { transform: translateY(-3px); border-color: var(--primary, #7ac74f); }
+  .action-icon { font-size: 2rem; }
+  .action-card h2 { font-size: 1.05rem; margin: 0; }
+  .action-card p { font-size: .85rem; opacity: .8; line-height: 1.8; flex: 1; margin: 0; }
+  .action-cta { font-weight: 700; font-size: .85rem; }
+  .action-seed .action-cta { color: #7ac74f; }
+  .action-craft .action-cta { color: #e8a33d; }
+  .action-bug .action-cta { color: #e25c5c; }
+  .action-vote .action-cta { color: #9d7ae8; }
+
+  .steps-panel, .benefits-panel { padding: 1.5rem; }
+  .steps-panel h2, .benefits-panel h2 { font-size: 1.2rem; margin: 0 0 1.25rem; }
+
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .step {
+    position: relative;
+    background: rgba(255, 255, 255, .03);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .step-num {
+    position: absolute;
+    top: -.75rem;
+    inset-inline-start: -.5rem;
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    background: var(--primary, #7ac74f);
+    color: #111;
+    border-radius: 50%;
+    font-weight: 800;
+  }
+  .step-icon { font-size: 1.6rem; display: block; margin-bottom: .4rem; }
+  .step h3 { font-size: .95rem; margin: 0 0 .35rem; }
+  .step p { font-size: .8rem; opacity: .8; line-height: 1.7; margin: 0; }
+
+  .benefit-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+  }
+  .benefit-list li { font-size: .9rem; line-height: 1.8; }
+  .vote-hint { margin: 1rem 0 0; font-size: .85rem; opacity: .85; }
+  .vote-hint a { color: var(--primary, #7ac74f); }
+
+  .changelog-banner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(122, 199, 79, .08);
+    border: 2px dashed rgba(122, 199, 79, .35);
+    border-radius: 12px;
+    padding: 1.1rem 1.3rem;
+    text-decoration: none;
+    color: inherit;
+    font-size: .95rem;
+    transition: border-color .15s ease;
+  }
+  .changelog-banner:hover { border-color: var(--primary, #7ac74f); }
+  .changelog-banner > span[aria-hidden] { font-size: 1.8rem; }
+  .changelog-sub { display: block; font-size: .8rem; opacity: .75; margin-top: .2rem; }
+  .changelog-arrow { margin-inline-start: auto; font-weight: 700; }
+
+  @media (max-width: 600px) {
+    .community-hero h1 { font-size: 1.4rem; }
+    .community-hero { padding: 1.75rem 1rem; }
+  }
+</style>

@@ -1,0 +1,36 @@
+name: "🗳️ رأی و پیشنهاد قابلیت بعدی"
+description: "بگو دوست داری چه قابلیتی به ماین‌بد اضافه شود؛ رأی‌های بیشتر اول اجرا می‌شوند"
+labels: ["feature-vote", "community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 🗳️ ماین‌بد با رأی تو ساخته می‌شود!
+        پیشنهادت را ثبت کن. برای پیشنهادهای موجود هم می‌توانی با ری‌اکشن 👍 رأی بدهی —
+        پیشنهادهای با رأی بیشتر در اولویت پیاده‌سازی قرار می‌گیرند.
+  - type: dropdown
+    id: feature-area
+    attributes:
+      label: "ناحیه پیشنهاد"
+      options:
+        - "دیتابیس کرافت"
+        - "جست‌وجوی سید"
+        - "افزونه‌ها و مادها"
+        - "ویکی فارسی"
+        - "اپلیکیشن اندروید"
+        - "سرعت و ظاهر سایت"
+        - "دیگر"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: "پیشنهاد تو"
+      description: "قابلیت مورد نظرت را طوری توضیح بده که یک بازیکن معمولی بفهمد چه فایده‌ای دارد"
+    validations:
+      required: true
+  - type: textarea
+    id: benefit
+    attributes:
+      label: "چه مشکلی را حل می‌کند؟"
+      description: "اگر این قابلیت باشد، چه کارهایی راحت‌تر می‌شود؟"

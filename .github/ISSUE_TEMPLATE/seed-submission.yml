@@ -1,0 +1,61 @@
+name: "🌱 پیشنهاد سید (Seed)"
+description: "یک سید جالب ماینکرفت بدراک را با بقیه بازیکن‌ها به اشتراک بگذار"
+labels: ["seed-submission", "community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 🌱 ممنون که سیدت را با ماین‌بد به اشتراک می‌ذاری!
+        بعد از تایید تیم، سید تو با تصویر و مختصات در [صفحه سیدها](https://iran-minecraft-wiki.github.io/website/seeds) منتشر می‌شود
+        و اسمت به‌عنوان کشف‌کننده ثبت خواهد شد.
+  - type: input
+    id: seed-number
+    attributes:
+      label: "شماره سید"
+      description: "همان عددی که در قسمت Seed وارد می‌کنی — مثلاً 123456789"
+      placeholder: "مثلاً -457218396"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: "نسخه بازی"
+      options:
+        - "بدراک (Bedrock)"
+        - "جاوا (Java)"
+        - "هر دو"
+    validations:
+      required: true
+  - type: dropdown
+    id: seed-type
+    attributes:
+      label: "نوع سید"
+      options:
+        - "اسپاون خاص (جزیره، بایوم عجیب و ...)"
+        - "ساختار نزدیک اسپاون (روستا، معبد و ...)"
+        - "منابع (دیاموند، اکسیدیت، معدن)"
+        - "سید اسپیدران"
+        - "منظره زیبا"
+        - "دیگر"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "نسخه‌ای که تست کردی"
+      placeholder: "مثلاً 1.21.51"
+    validations:
+      required: true
+  - type: textarea
+    id: coords
+    attributes:
+      label: "مختصات مهم (اختیاری)"
+      description: "اگر ساختار یا منبع خاصی نزدیک است، مختصات X Y Z را بنویس"
+      placeholder: "X: 120 Y: 70 Z: -340 — روستا"
+  - type: textarea
+    id: description
+    attributes:
+      label: "توضیح سید"
+      description: "چرا این سید جالب است؟ چه چیزی در آن دیده می‌شود؟"
+    validations:
+      required: true

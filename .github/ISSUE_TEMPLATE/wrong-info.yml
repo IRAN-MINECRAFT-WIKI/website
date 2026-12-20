@@ -1,0 +1,43 @@
+name: "🐞 گزارش اطلاعات اشتباه"
+description: "یک اشتباه یا اطلاعات قدیمی را در صفحات ماین‌بد گزارش بده"
+labels: ["wrong-info", "community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 🐸 دقت ماین‌بد به کمک تو نیاز دارد!
+        اگر یک اطلاعات اشتباه، ترجمه بد یا محتوای قدیمی دیدی، اینجا گزارشش کن تا سریع اصلاح شود.
+  - type: input
+    id: page-url
+    attributes:
+      label: "لینک صفحه مورد نظر"
+      description: "لینک کامل صفحه‌ای که مشکل دارد"
+      placeholder: "https://iran-minecraft-wiki.github.io/website/wiki/..."
+    validations:
+      required: true
+  - type: dropdown
+    id: issue-kind
+    attributes:
+      label: "نوع مشکل"
+      options:
+        - "اطلاعات بازی غلط است"
+        - "ترجمه / نگارش فارسی"
+        - "تصویر یا تکسچر اشتباه"
+        - "رسپی کرافت غلط"
+        - "مقدار یا عدد غلط (نرخ دیاموند و ...)"
+        - "لینک خراب"
+        - "دیگر"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong-text
+    attributes:
+      label: "متن یا بخش اشتباه"
+      description: "همان بخشی که مشکل دارد را کپی کن یا توصیف کن"
+    validations:
+      required: true
+  - type: textarea
+    id: correct-info
+    attributes:
+      label: "اطلاعات درست (اگر می‌دانی)"
+      description: "اگر اطلاعات درست را می‌دانی بنویس؛ اگر نه، مشکوک بودنش را توضیح بده"
