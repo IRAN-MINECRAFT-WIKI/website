@@ -320,6 +320,14 @@ const recipeTotal = recipes.length;
 
     var DATA_URL = BASE + 'data/crafting-data.json';
     var CACHE_KEY = 'mb_craft_data_v5';
+    var CACHE_KEY_H = 'mb_craft_data_v5_hash';
+
+    // tiny string hash (djb2) — used to detect published data changes
+    function hashStr(s) {
+      var h = 5381;
+      for (var i = 0; i < s.length; i++) { h = ((h << 5) + h + s.charCodeAt(i)) | 0; }
+      return String(h) + ':' + s.length;
+    }
 
     // ── DOM refs ──────────────────────────────────────────────
     var searchInput = document.getElementById('craftingSearch');
@@ -376,29 +384,47 @@ const recipeTotal = recipes.length;
       return u;
     }
 
-    // ── data loading (static JSON + localStorage cache) ───────
+    // ── data loading (static JSON + localStorage cache + auto-refresh) ──
+    // 1) localStorage cache renders instantly (zero wait).
+    // 2) EVERY visit also revalidates in the background: a fresh copy is
+    //    fetched (cache-busted) and, if its content hash differs from the
+    //    cached one, the cache is swapped and the app re-renders. This is
+    //    what makes Studio publishes visible without any manual "bump v".
     function loadData(cb) {
+      var servedFromCache = false;
       // 1) localStorage cache (instant, zero network)
       try {
         var cached = localStorage.getItem(CACHE_KEY);
         if (cached) {
           var d = JSON.parse(cached);
           if (d && d.v === 5 && d.recipes && d.recipes.length) {
-            cb(d); return;
+            servedFromCache = true;
+            cb(d);
           }
         }
       } catch (e) { /* corrupt cache — fall through to fetch */ }
-      // 2) network fetch (cached by browser across visits)
-      fetch(DATA_URL, { credentials: 'same-origin' })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(function (d) {
-          cb(d);
-          try { localStorage.setItem(CACHE_KEY, JSON.stringify(d)); } catch (e) { /* quota */ }
+      // 2) background revalidation — always runs, never blocks the UI
+      fetch(DATA_URL + (DATA_URL.indexOf('?') >= 0 ? '&' : '?') + 'r=' + Date.now(), { credentials: 'same-origin' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (raw) {
+          var h = hashStr(raw);
+          var servedHash = null;
+          try { servedHash = localStorage.getItem(CACHE_KEY_H); } catch (e) {}
+          if (servedFromCache && h === servedHash) return; // unchanged — cache is fresh
+          var d = JSON.parse(raw);
+          if (!d || !d.recipes || !d.recipes.length) return;
+          try {
+            localStorage.setItem(CACHE_KEY, raw);
+            localStorage.setItem(CACHE_KEY_H, h);
+          } catch (e) { /* quota */ }
+          cb(d); // rebuild indexes + re-render with the published data
         })
         .catch(function (err) {
-          console.error('crafting: data load failed', err);
-          if (st2dNote) {
-            st2dNote.textContent = 'بارگذاری دیتا ناموفق بود — اتصال اینترنت رو چک کن.';
+          if (!servedFromCache) {
+            console.error('crafting: data load failed', err);
+            if (st2dNote) {
+              st2dNote.textContent = 'بارگذاری دیتا ناموفق بود — اتصال اینترنت رو چک کن.';
+            }
           }
         });
     }
@@ -924,7 +950,9 @@ const recipeTotal = recipes.length;
     else setupTabs();
 
     // ── boot: load data, then build everything ────────────────
-    loadData(function (d) {
+    // boot() may run more than once (cache render + background refresh),
+    // so indexes are reset first to avoid duplicated entries.
+    function boot(d) {
       recipes = d.recipes || [];
       items = d.items || [];
       itemIcons = d.itemIcons || {};
@@ -932,6 +960,9 @@ const recipeTotal = recipes.length;
       blockItems = new Set(d.blockItems || []);
       try { localStorage.setItem(TEX_CACHE_KEY, JSON.stringify(texCache)); } catch (e) {}
 
+      byId = {};
+      byOutput = {};
+      faBySlug = {};
       recipes.forEach(function (r) {
         byId[r.id] = r;
         var oi = r.output && r.output.item;
@@ -944,7 +975,8 @@ const recipeTotal = recipes.length;
 
       ready = true;
       renderGrid();
-    });
+    }
+    loadData(boot);
   })();
 </script>
 
