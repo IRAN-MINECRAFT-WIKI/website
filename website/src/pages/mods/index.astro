@@ -4,7 +4,7 @@ import ModCard from '@components/ModCard.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import AdSlot from '@components/AdSlot.astro';
 import StructuredData from '@components/StructuredData.astro';
-import { mods, categories, siteConfig } from '@/lib/data';
+import { mods, categories } from '@/lib/data';
 import { breadcrumbJsonLd, itemListJsonLd } from '@/lib/seo';
 
 const BASE = import.meta.env.BASE_URL;
@@ -24,6 +24,14 @@ const catIconMap: Record<string, string> = {
   world: 'icon-world',
   utility: 'icon-tool',
 };
+
+// PERF (2026-12-21 audit fix): this page rendered ALL mods (~394KB HTML).
+// Now only the first 12 ModCards are server-rendered; the rest stream from
+// /data/mods-list.json and the client renders 12 per page. Search & sort
+// run over the JSON data (same haystack as ModCard builds).
+const PER_PAGE = 12;
+const totalPages = Math.max(1, Math.ceil(mods.length / PER_PAGE));
+const firstPage = mods.slice(0, PER_PAGE);
 
 // Structured data: BreadcrumbList + ItemList (top 30 mods)
 const ldBreadcrumb = breadcrumbJsonLd(breadcrumb);
@@ -87,7 +95,14 @@ const ldItemList = itemListJsonLd(
   </div>
 
   <div id="modsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-    {mods.map((mod) => <ModCard mod={mod} />)}
+    {firstPage.map((mod) => <ModCard mod={mod} />)}
+  </div>
+
+  <!-- Pagination -->
+  <div class="mt-6 mc-panel p-4 flex items-center justify-between gap-3" id="modsPager">
+    <button id="modsPrev" class="mc-btn small ghost" type="button">→ قبلی</button>
+    <span class="text-xs text-mc-text-2 text-center flex-1" id="modsPagerInfo"></span>
+    <button id="modsNext" class="mc-btn small" type="button">بعدی ←</button>
   </div>
 
   <div id="emptyState" class="mc-panel text-center py-12 hidden">
@@ -108,121 +123,228 @@ const ldItemList = itemListJsonLd(
   <div class="my-6"><div class="yn-bnr" id="ynpos-21105"></div></div>
 </BaseLayout>
 
-<script is:inline>
-  // Use is:inline so Astro ALWAYS re-executes this script on every page load.
-  // Use oninput/onclick (not addEventListener) to REPLACE handlers — no duplicates.
-  // This fixes the bug where search only worked once or not at all after navigation.
+<script is:inline define:vars={{ MODS_DATA_URL: `${BASE}data/mods-list.json`, PAGE_BASE: BASE, MODS_PER_PAGE: PER_PAGE }}>
   (function () {
-    function setupModsSearch() {
-      // P1-2 fix: use a unique ID instead of "searchInput" (which also
-      // exists in the global SearchBox modal — getElementById was
-      // grabbing the wrong input, so typing in the mods filter did
-      // nothing).
-      var input = document.getElementById("modsSearchInput");
-      var grid = document.getElementById("modsGrid");
-      var empty = document.getElementById("emptyState");
-      var sort = document.getElementById("sortSelect");
-      var chips = document.querySelectorAll("#chipRow .mc-chip");
-      if (!input || !grid) return;
+    'use strict';
+    // Use oninput/onclick (not addEventListener) to REPLACE handlers — no
+    // duplicates after View-Transition navigations.
+    var grid = document.getElementById('modsGrid');
+    if (!grid) return;
 
-      var currentCat = "all";
-      var currentQuery = "";
-      var currentSort = "new";
+    var PER_PAGE = MODS_PER_PAGE;
+    var PLACEHOLDER = PAGE_BASE + 'images/placeholder-mod.svg';
+    var CAT_ICON = { gameplay: 'icon-sword', graphics: 'icon-diamond', maps: 'icon-map', mobs: 'icon-mob', decoration: 'icon-decoration', world: 'icon-world', utility: 'icon-tool' };
+    var TEXTURE = { gameplay: 'diamond-sword', graphics: 'diamond', maps: 'grass-block', mobs: 'apple', decoration: 'oak-planks', world: 'grass-block', utility: 'iron-ingot' };
 
-      function getCards() {
-        return Array.from(grid.children).map(function (card) {
-          var cat = card.getAttribute("data-cat") || "";
-          // data-search holds a normalized lowercase blob of ALL searchable
-          // fields (name, nameFa, persianName, keywords, tagline, desc,
-          // seoKeywords, catName, size, version, author) built in
-          // ModCard.astro. We ALSO keep reading data-keywords for backwards
-          // compatibility (older cached cards) and fold it in.
-          var searchBlob = (card.getAttribute("data-search") || "").toLowerCase();
-          var keywords = (card.getAttribute("data-keywords") || "").toLowerCase();
-          var titleEl = card.querySelector(".mod-title-link") || card.querySelector("a");
-          var taglineEl = card.querySelector(".mod-tagline");
-          var sizeEl = card.querySelector(".mod-size");
-          var versionEl = card.querySelector(".mod-version");
-          var name = titleEl ? titleEl.textContent.trim().toLowerCase() : "";
-          var tagline = taglineEl ? taglineEl.textContent.trim().toLowerCase() : "";
-          var size = sizeEl ? sizeEl.textContent.trim().toLowerCase() : "";
-          var version = versionEl ? versionEl.textContent.trim().toLowerCase() : "";
-          var haystack = searchBlob + " " + name + " " + tagline + " " + keywords + " " + size + " " + version + " " + cat;
-          return {
-            el: card,
-            name: name,
-            haystack: haystack,
-            cat: cat,
-            isNew: !!card.querySelector(".mod-badge.new"),
-            isFeatured: !!card.querySelector(".mod-badge.featured")
-          };
-        });
-      }
+    var input = document.getElementById('modsSearchInput');
+    var empty = document.getElementById('emptyState');
+    var sortSel = document.getElementById('sortSelect');
+    var chips = document.querySelectorAll('#chipRow .mc-chip');
+    var prevBtn = document.getElementById('modsPrev');
+    var nextBtn = document.getElementById('modsNext');
+    var info = document.getElementById('modsPagerInfo');
+    var pager = document.getElementById('modsPager');
 
-      var allCards = getCards();
+    var currentCat = 'all';
+    var currentQuery = '';
+    var currentSort = 'new';
+    var curPage = 1;
+    var allMods = []; // full compact data (from JSON)
 
-      function applyFilters() {
-        var visible = 0;
-        var i;
-        for (i = 0; i < allCards.length; i++) {
-          var item = allCards[i];
-          var show = true;
-          if (currentCat !== "all" && item.cat !== currentCat) show = false;
-          if (currentQuery && show) {
-            if (item.haystack.indexOf(currentQuery.toLowerCase()) === -1) show = false;
-          }
-          item.el.style.display = show ? "" : "none";
-          if (show) visible++;
-        }
-        if (empty) {
-          if (visible === 0) empty.classList.remove("hidden");
-          else empty.classList.add("hidden");
-        }
-        if (currentSort === "featured") {
-          allCards.sort(function(a, b) { return (b.isFeatured?1:0) - (a.isFeatured?1:0); });
-        } else if (currentSort === "name") {
-          allCards.sort(function(a, b) { return a.name.localeCompare(b.name, "fa"); });
-        } else {
-          allCards.sort(function(a, b) { return (b.isNew?1:0) - (a.isNew?1:0); });
-        }
-        var frag = document.createDocumentFragment();
-        for (i = 0; i < allCards.length; i++) {
-          frag.appendChild(allCards[i].el);
-        }
-        grid.appendChild(frag);
-      }
-
-      // Use oninput/onclick — REPLACES handlers, no duplicates
-      input.oninput = function(e) {
-        currentQuery = e.target.value.trim();
-        applyFilters();
-      };
-
-      if (sort) {
-        sort.onchange = function(e) {
-          currentSort = e.target.value;
-          applyFilters();
-        };
-      }
-
-      chips.forEach(function(chip) {
-        chip.onclick = function() {
-          chips.forEach(function(c) { c.classList.remove("active"); });
-          chip.classList.add("active");
-          currentCat = chip.dataset.cat || "all";
-          applyFilters();
-        };
+    function getFiltered() {
+      var q = currentQuery.toLowerCase();
+      var list = allMods.filter(function (m) {
+        if (currentCat !== 'all' && m.category !== currentCat) return false;
+        if (q && (m.search || '').indexOf(q) === -1) return false;
+        return true;
       });
-
-      // Initial filter
-      applyFilters();
+      if (currentSort === 'featured') {
+        list.sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0); });
+      } else if (currentSort === 'name') {
+        list.sort(function (a, b) { return a.nameFa.localeCompare(b.nameFa, 'fa'); });
+      } else {
+        list.sort(function (a, b) { return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0); });
+      }
+      return list;
     }
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", setupModsSearch);
-    } else {
-      setupModsSearch();
+    function el(tag, cls) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      return e;
     }
-    document.addEventListener("astro:page-load", setupModsSearch);
+
+    function makeCard(m) {
+      var art = el('article', 'mc-card group mod-card mc-block-panel');
+      art.setAttribute('data-cat', m.category);
+      art.setAttribute('data-search', m.search || '');
+      art.setAttribute('data-keywords', m.keywords || '');
+
+      var cover = el('a', 'block mod-cover');
+      cover.href = PAGE_BASE + 'mods/' + m.id;
+      var img = el('img', 'mod-cover-img');
+      img.src = m.cover || PLACEHOLDER;
+      img.alt = m.nameFa;
+      img.width = 640;
+      img.height = 360;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error', function () { img.src = PLACEHOLDER; });
+      cover.appendChild(img);
+      if (m.featured) {
+        var bf = el('span', 'mod-badge featured');
+        bf.textContent = 'ویژه';
+        cover.appendChild(bf);
+      }
+      if (m.isNew) {
+        var bn = el('span', 'mod-badge new');
+        bn.textContent = 'جدید';
+        cover.appendChild(bn);
+      }
+      if (m.version) {
+        var bv = el('span', 'mod-version');
+        bv.textContent = 'v' + m.version;
+        cover.appendChild(bv);
+      }
+      art.appendChild(cover);
+
+      var body = el('div', 'mod-body');
+      var header = el('div', 'mod-header');
+      var h3 = el('h3', 'mod-title');
+      var link = el('a', 'mod-title-link');
+      link.href = PAGE_BASE + 'mods/' + m.id;
+      link.textContent = m.nameFa;
+      h3.appendChild(link);
+      header.appendChild(h3);
+
+      var icon = el('span', 'mod-icon');
+      var timg = el('img', 'pixel-img');
+      timg.src = PAGE_BASE + 'textures/items/' + (TEXTURE[m.category] || 'stick') + '.png';
+      timg.alt = 'ماینکرفت بدراک | ماین بد (MineBed)';
+      timg.width = 28;
+      timg.height = 28;
+      timg.loading = 'lazy';
+      timg.decoding = 'async';
+      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('width', '28');
+      svg.setAttribute('height', '28');
+      svg.setAttribute('viewBox', '0 0 16 16');
+      svg.setAttribute('shape-rendering', 'crispEdges');
+      svg.style.display = 'none';
+      svg.style.imageRendering = 'pixelated';
+      var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', '#px-crafting-table');
+      svg.appendChild(use);
+      timg.addEventListener('error', function () {
+        timg.style.display = 'none';
+        svg.style.display = 'inline-block';
+      });
+      icon.appendChild(timg);
+      icon.appendChild(svg);
+      header.appendChild(icon);
+      body.appendChild(header);
+
+      var tag = el('p', 'mod-tagline');
+      tag.textContent = m.tagline || '';
+      body.appendChild(tag);
+
+      var meta = el('div', 'mod-meta');
+      var cat = el('a', 'mod-cat');
+      cat.href = PAGE_BASE + 'categories/' + m.category;
+      var csvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      csvg.setAttribute('width', '14');
+      csvg.setAttribute('height', '14');
+      var cuse = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      cuse.setAttribute('href', '#' + (CAT_ICON[m.category] || 'icon-cube'));
+      csvg.appendChild(cuse);
+      cat.appendChild(csvg);
+      var cspan = document.createElement('span');
+      cspan.textContent = m.catName || m.category;
+      cat.appendChild(cspan);
+      meta.appendChild(cat);
+      var size = el('span', 'mod-size');
+      size.textContent = m.size || '—';
+      meta.appendChild(size);
+      body.appendChild(meta);
+
+      art.appendChild(body);
+      return art;
+    }
+
+    function render() {
+      var list = getFiltered();
+      var totalPages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+      if (curPage > totalPages) curPage = totalPages;
+      if (curPage < 1) curPage = 1;
+      var start = (curPage - 1) * PER_PAGE;
+      var visible = list.slice(start, start + PER_PAGE);
+
+      grid.textContent = '';
+      var frag = document.createDocumentFragment();
+      visible.forEach(function (m) { frag.appendChild(makeCard(m)); });
+      grid.appendChild(frag);
+
+      if (empty) empty.classList.toggle('hidden', list.length > 0);
+
+      var showStart = list.length === 0 ? 0 : start + 1;
+      var showEnd = Math.min(start + PER_PAGE, list.length);
+      var faMap = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+      function fa(n) { return String(n).replace(/\d/g, function (d) { return faMap[+d]; }); }
+      info.innerHTML = 'صفحه‌ی <b>' + fa(curPage) + '</b> از <b>' + fa(totalPages)
+        + '</b> — نمایش <b>' + fa(showStart) + ' تا ' + fa(showEnd)
+        + '</b> از <b>' + fa(list.length) + '</b> افزونه';
+      pager.style.display = list.length > PER_PAGE ? '' : 'none';
+      prevBtn.disabled = curPage <= 1;
+      nextBtn.disabled = curPage >= totalPages;
+      prevBtn.classList.toggle('opacity-40', prevBtn.disabled);
+      nextBtn.classList.toggle('opacity-40', nextBtn.disabled);
+    }
+
+    function scrollTopToGrid() {
+      var top = grid.getBoundingClientRect().top + window.scrollY - 120;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    }
+
+    if (input) input.oninput = function (e) {
+      currentQuery = e.target.value.trim();
+      curPage = 1;
+      if (allMods.length) render();
+    };
+    if (sortSel) sortSel.onchange = function (e) {
+      currentSort = e.target.value;
+      curPage = 1;
+      if (allMods.length) render();
+    };
+    chips.forEach(function (chip) {
+      chip.onclick = function () {
+        chips.forEach(function (c) { c.classList.remove('active'); });
+        chip.classList.add('active');
+        currentCat = chip.getAttribute('data-cat') || 'all';
+        curPage = 1;
+        if (allMods.length) render();
+      };
+    });
+    prevBtn.addEventListener('click', function () {
+      if (curPage <= 1) return;
+      curPage--;
+      render();
+      scrollTopToGrid();
+    });
+    nextBtn.addEventListener('click', function () {
+      curPage++;
+      render();
+      scrollTopToGrid();
+    });
+
+    // Load the full dataset (compact JSON) and take over rendering.
+    fetch(MODS_DATA_URL + '?r=' + Date.now(), { credentials: 'same-origin' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        if (d && Array.isArray(d.mods) && d.mods.length) {
+          allMods = d.mods;
+          render();
+        }
+      })
+      .catch(function () { /* keep the 12 server-rendered cards */ });
   })();
 </script>
