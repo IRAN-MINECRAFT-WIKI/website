@@ -51,7 +51,7 @@ const quickLinks = [
       <div class="footer-links">
         {categories.map((cat) => (
           <a href={base(`/categories/${cat.id}`)} class="footer-link">
-            <svg width="14" height="14"><use href={`#icon-${cat.id === 'gameplay' ? 'sword' : cat.id === 'graphics' ? 'diamond' : cat.id === 'maps' ? 'map' : cat.id === 'mobs' ? 'mob' : cat.id === 'decoration' ? 'decoration' : cat.id === 'world' ? 'world' : 'tool'}`} /></svg>
+            <svg width="14" height="14"><use href={`/website/sprites.svg#icon-${cat.id === 'gameplay' ? 'sword' : cat.id === 'graphics' ? 'diamond' : cat.id === 'maps' ? 'map' : cat.id === 'mobs' ? 'mob' : cat.id === 'decoration' ? 'decoration' : cat.id === 'world' ? 'world' : 'tool'}`} /></svg>
             <span>{cat.name}</span>
           </a>
         ))}
@@ -68,19 +68,19 @@ const quickLinks = [
       <h4 class="footer-title">ما را دنبال کنید</h4>
       <div class="footer-social">
         <a href={siteConfig.rubika} target="_blank" rel="noopener" class="mc-btn ghost small" aria-label="روبیکا">
-          <svg width="16" height="16"><use href="#icon-rubika" /></svg>
+          <svg width="16" height="16"><use href="/website/sprites.svg#icon-rubika" /></svg>
           <span>کانال روبیکا</span>
         </a>
         <a href={siteConfig.instagram} target="_blank" rel="noopener" class="mc-btn ghost small" aria-label="اینستاگرام">
-          <svg width="16" height="16"><use href="#icon-instagram" /></svg>
+          <svg width="16" height="16"><use href="/website/sprites.svg#icon-instagram" /></svg>
           <span>اینستاگرام</span>
         </a>
               <a href="https://www.aparat.com/MineBedFarsi" target="_blank" rel="noopener" class="mc-btn ghost small" aria-label="اپارات">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-media"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-media"/></svg>
         <span>اپارات</span>
       </a>
     <a href={siteConfig.youtube} target="_blank" rel="noopener" class="mc-btn ghost small" aria-label="یوتیوب">
-          <svg width="16" height="16"><use href="#icon-youtube" /></svg>
+          <svg width="16" height="16"><use href="/website/sprites.svg#icon-youtube" /></svg>
           <span>یوتیوب</span>
         </a>
       </div>

@@ -69,7 +69,7 @@ const heroStats = [
 
         <div class="hero-actions">
           <a href={base('/mods')} class="mc-btn">
-            <svg width="16" height="16"><use href="#icon-cube" /></svg>
+            <svg width="16" height="16"><use href="/website/sprites.svg#icon-cube" /></svg>
             شروع دانلود
           </a>
           <a href="#why" class="mc-btn ghost">چرا ما؟</a>
@@ -111,7 +111,7 @@ const heroStats = [
       </div>
       <a href={base('/mods')} class="mc-btn ghost small">
         همه افزونه‌ها
-        <svg width="12" height="12"><use href="#icon-chevron-left" /></svg>
+        <svg width="12" height="12"><use href="/website/sprites.svg#icon-chevron-left" /></svg>
       </a>
     </div>
 
@@ -135,7 +135,7 @@ const heroStats = [
       </div>
       <a href={base('/versions')} class="mc-btn ghost small">
         همه نسخه‌ها
-        <svg width="12" height="12"><use href="#icon-chevron-left" /></svg>
+        <svg width="12" height="12"><use href="/website/sprites.svg#icon-chevron-left" /></svg>
       </a>
     </div>
 
@@ -155,7 +155,7 @@ const heroStats = [
               onerror={`this.style.display='none'; this.nextElementSibling.style.display='inline-block';`}
             />
             <svg width="40" height="40" viewBox="0 0 16 16" shape-rendering="crispEdges" style="display: none; image-rendering: pixelated;">
-              <use href={`#${v.icon}`} />
+              <use href={`/website/sprites.svg#${v.icon}`} />
             </svg>
           </span>
           <div class="flex-1">
@@ -182,23 +182,23 @@ const heroStats = [
       </div>
       <a href={base('/seeds')} class="mc-btn ghost small">
         همه سیدها
-        <svg width="12" height="12"><use href="#icon-chevron-left" /></svg>
+        <svg width="12" height="12"><use href="/website/sprites.svg#icon-chevron-left" /></svg>
       </a>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       <a href={base('/seeds')} class="mc-panel hoverable group p-5">
-        <div class="mb-3 text-mc-diamond"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><use href="#icon-diamond"/></svg></div>
+        <div class="mb-3 text-mc-diamond"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-diamond"/></svg></div>
         <h3 class="font-extrabold text-mc-text group-hover:text-mc-gold mb-1">بهشت الماس</h3>
         <p class="text-xs text-mc-text-2">سیستمی از غارهای بزرگ پر از Diamond و Ancient Debris</p>
       </a>
       <a href={base('/seeds')} class="mc-panel hoverable group p-5">
-        <div class="mb-3 text-mc-text-2"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-structure"/></svg></div>
+        <div class="mb-3 text-mc-text-2"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-structure"/></svg></div>
         <h3 class="font-extrabold text-mc-text group-hover:text-mc-gold mb-1">شهر باستانی زیر پا</h3>
         <p class="text-xs text-mc-text-2">Ancient City واقعاً زیر نقطه‌ی اسپاون!</p>
       </a>
       <a href={base('/seeds')} class="mc-panel hoverable group p-5">
-        <div class="mb-3 text-mc-text-2"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-flag"/></svg></div>
+        <div class="mb-3 text-mc-text-2"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-flag"/></svg></div>
         <h3 class="font-extrabold text-mc-text group-hover:text-mc-gold mb-1">سید Speedrun End</h3>
         <p class="text-xs text-mc-text-2">بهترین سید برای رکورد شکستن به End</p>
       </a>
@@ -226,22 +226,22 @@ const heroStats = [
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="mc-panel">
-        <div class="mb-3 text-mc-text-2"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-lock"/></svg></div>
+        <div class="mb-3 text-mc-text-2"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-lock"/></svg></div>
         <h3 class="font-extrabold text-mc-text mb-2">تست‌شده و امن</h3>
         <p class="text-sm text-mc-text-2 leading-loose">هر افزونه قبل از انتشار روی دنیای آزمایشی نصب و تست می‌شه. هیچ فایل ناشناسی وارد سایت نمی‌شه.</p>
       </div>
       <div class="mc-panel">
-        <div class="mb-3 text-mc-text-2"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-zap"/></svg></div>
+        <div class="mb-3 text-mc-text-2"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-zap"/></svg></div>
         <h3 class="font-extrabold text-mc-text mb-2">سرورهای پرسرعت</h3>
         <p class="text-sm text-mc-text-2 leading-loose">فایل‌های حجیم روی سرورهای اختصاصی میزبانی می‌شن تا سرعت دانلود بالا بمونه.</p>
       </div>
       <div class="mc-panel">
-        <div class="mb-3 text-mc-text-2"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-calendar"/></svg></div>
+        <div class="mb-3 text-mc-text-2"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-calendar"/></svg></div>
         <h3 class="font-extrabold text-mc-text mb-2">به‌روزرسانی هفتگی</h3>
         <p class="text-sm text-mc-text-2 leading-loose">هر هفته چند افزونه‌ی جدید اضافه می‌شه و افزونه‌های قدیمی آپدیت می‌شن.</p>
       </div>
       <div class="mc-panel">
-        <div class="mb-3 text-mc-text-2"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-book-open"/></svg></div>
+        <div class="mb-3 text-mc-text-2"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-book-open"/></svg></div>
         <h3 class="font-extrabold text-mc-text mb-2">راهنمای فارسی</h3>
         <p class="text-sm text-mc-text-2 leading-loose">برای هر افزونه یه آموزش فارسی همراه با تصویر نوشته شده تا راحت نصبش کنی.</p>
       </div>

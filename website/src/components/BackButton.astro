@@ -19,12 +19,12 @@ const { href = '', label = 'برگشت' } = Astro.props;
 
 {href ? (
   <a href={base(href)} class="back-btn" data-route>
-    <svg width="14" height="14"><use href="#icon-chevron-right" /></svg>
+    <svg width="14" height="14"><use href="/website/sprites.svg#icon-chevron-right" /></svg>
     <span>{label}</span>
   </a>
 ) : (
   <button class="back-btn" onclick="history.back()" type="button">
-    <svg width="14" height="14"><use href="#icon-chevron-right" /></svg>
+    <svg width="14" height="14"><use href="/website/sprites.svg#icon-chevron-right" /></svg>
     <span>{label}</span>
   </button>
 )}

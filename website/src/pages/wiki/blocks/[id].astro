@@ -127,7 +127,7 @@ const relatedLinks = (block.related || []).map((r) => {
         onerror={`this.style.display='none'; var s=this.nextElementSibling; if(s){s.style.display='inline-block';}`}
       />
       <svg width="56" height="56" viewBox="0 0 16 16" shape-rendering="crispEdges" style="display: none; image-rendering: pixelated;">
-        <use href={`#${block.icon.startsWith('px-') ? block.icon : 'px-' + block.icon}`} />
+        <use href={`/website/sprites.svg#${block.icon.startsWith('px-') ? block.icon : 'px-' + block.icon}`} />
       </svg>
     </span>
     <div class="flex-1">
@@ -322,7 +322,7 @@ const relatedLinks = (block.related || []).map((r) => {
         href={`${BASE}wiki/blocks`}
         class="inline-flex items-center gap-2 mc-panel hoverable px-4 py-2 text-sm font-bold text-mc-text-2 hover:text-mc-grass-2"
       >
-        <svg width="14" height="14"><use href="#icon-chevron-right" /></svg>
+        <svg width="14" height="14"><use href="/website/sprites.svg#icon-chevron-right" /></svg>
         بازگشت به فهرست بلاک‌ها
       </a>
     </div>

@@ -314,7 +314,7 @@ const base = (p: string) => (p.startsWith('/') ? `${BASE}${p.slice(1)}` : `${BAS
     icon.className = 'search-result-item-icon';
     var iconName = r.icon || 'mod';
     if (iconName.indexOf('icon-') !== 0) iconName = 'icon-' + iconName;
-    icon.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#' + iconName + '"></use></svg>';
+    icon.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/website/sprites.svg#' + iconName + '"></use></svg>';
 
     var body = document.createElement('div');
     body.className = 'search-result-item-body';

@@ -9,9 +9,11 @@ import BackToTop from '@components/BackToTop.astro';
 import StatsWidget from '@components/StatsWidget.astro';
 import Preloader from '@components/Preloader.astro';
 import ParticleEffects from '@components/ParticleEffects.astro';
-import Icons from '@components/icons.astro';
-import PixelSprites from '@components/pixel-sprites.astro';
 import BrowserWarning from '@components/BrowserWarning.astro';
+// NOTE (PERF 2026-12-21): <Icons /> + <PixelSprites /> used to be injected
+// inline here (~72KB of <symbol> defs into EVERY page's HTML). They now live
+// in the single cached file /website/sprites.svg — regenerate it after
+// editing the source components with: bun scripts/build-sprites.mjs
 import NotificationBanner from '@components/NotificationBanner.astro';
 import { siteConfig } from '@/lib/data';
 import { buildHeadMeta, type SeoMeta, websiteJsonLd, organizationJsonLd } from '@/lib/seo';
@@ -269,8 +271,7 @@ const orgLd = organizationJsonLd();
   </head>
   <body class="min-h-screen flex flex-col">
     <a href="#main-content" class="skip-link">پرش به محتوا</a>
-    <Icons />
-    <PixelSprites />
+    <!-- icon/px sprites now load once from the cached /website/sprites.svg -->
     <!-- Old browser warning -->
     <BrowserWarning />
 

@@ -60,11 +60,11 @@ const badgeLetter = (code: string) => {
     <div class="seed-toolbar mc-panel">
       <nav class="seed-tabs" role="tablist" aria-label="بخش‌های ابزار سید">
         <button id="tabBtnMap" type="button" class="seed-tab active" data-tab="map" role="tab" aria-selected="true" aria-controls="tab-map">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-map" /></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-map" /></svg>
           نقشه
         </button>
         <button id="tabBtnList" type="button" class="seed-tab" data-tab="list" role="tab" aria-selected="false" aria-controls="tab-list">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-seed" /></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-seed" /></svg>
           منتخب
         </button>
       </nav>
@@ -82,17 +82,17 @@ const badgeLetter = (code: string) => {
         />
         <select id="versionSelect" class="sw-input version-select" aria-label="نسخه تولید نقشه"></select>
         <button id="showMapBtn" type="button" class="mc-btn small" title="نمایش نقشه این سید">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-map" /></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-map" /></svg>
           <span class="btn-label">نمایش</span>
         </button>
         <button id="randomSeedBtn" type="button" class="mc-btn small ghost icon-only" title="سید تصادفی" aria-label="سید تصادفی">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-dice" /></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-dice" /></svg>
         </button>
         <button id="finderOpenBtn" type="button" class="mc-btn small ghost icon-only" title="پیدا کردن سید" aria-label="پیدا کردن سید">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-search" /></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-search" /></svg>
         </button>
         <button id="copyLinkBtn" type="button" class="mc-btn small ghost icon-only" title="کپی لینک" aria-label="کپی لینک">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-clipboard" /></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-clipboard" /></svg>
         </button>
         <button id="legendToggleBtn" type="button" class="mc-btn small ghost icon-only legend-toggle" title="راهنما و فیلترها" aria-label="راهنما و فیلترها">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
@@ -147,14 +147,14 @@ const badgeLetter = (code: string) => {
                   <strong id="pinBiome" class="text-mc-grass-2 text-xs truncate">بیوم</strong>
                 </div>
                 <button id="pinClose" type="button" class="icon-btn" aria-label="بستن کارت مختصات">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><use href="#icon-close" /></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><use href="/website/sprites.svg#icon-close" /></svg>
                 </button>
               </div>
               <div id="pinStructEyes" class="pin-eyes" hidden></div>
               <div id="pinCoords" dir="ltr" class="pin-coords">X: ۰ · Z: ۰</div>
               <code id="pinTp" dir="ltr" class="pin-tp">/tp @s 0 ~ 0</code>
               <button id="pinCopy" type="button" class="mc-btn small w-full mt-2">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-command" /></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-command" /></svg>
                 کپی مختصات
               </button>
             </div>
@@ -174,7 +174,7 @@ const badgeLetter = (code: string) => {
                   <p class="text-mc-redstone font-bold mb-1">خطا در تولید نقشه</p>
                   <p class="text-xs text-mc-text-2 mb-3">اتصال اینترنت یا مرورگر را بررسی کن.</p>
                   <button id="ovRetry" type="button" class="mc-btn small">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-refresh" /></svg>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-refresh" /></svg>
                     تلاش مجدد
                   </button>
                 </div>
@@ -198,10 +198,10 @@ const badgeLetter = (code: string) => {
           <details id="legendDetails" class="mc-panel legend-panel">
             <summary>
               <span class="inline-flex items-center gap-2">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-biome" /></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-biome" /></svg>
                 راهنمای نقشه
               </span>
-              <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-chevron-left" /></svg>
+              <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-chevron-left" /></svg>
             </summary>
             <div class="legend-body">
               <div>
@@ -252,7 +252,7 @@ const badgeLetter = (code: string) => {
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                 جستجوی سید با ویژگی
               </span>
-              <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-chevron-left" /></svg>
+              <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-chevron-left" /></svg>
             </summary>
             <div class="search-body">
               <p class="text-[11px] text-mc-text-3 mb-2 leading-relaxed">
@@ -308,15 +308,15 @@ const badgeLetter = (code: string) => {
         <h2 class="text-lg font-extrabold">سیدهای منتخب</h2>
         <div class="flex flex-wrap gap-2">
           <a href={base('/seeds/tested')} class="mc-btn small inline-flex items-center gap-1">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-potion" /></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-potion" /></svg>
             سیدهای تست‌شده
           </a>
           <a href={base('/seeds')} class="mc-btn small ghost inline-flex items-center gap-1">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-dice" /></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-dice" /></svg>
             ساخت سید
           </a>
           <a href={base('/seeds/my')} class="mc-btn small ghost inline-flex items-center gap-1">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-download" /></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-download" /></svg>
             سیدهای من
           </a>
         </div>
@@ -368,8 +368,8 @@ const badgeLetter = (code: string) => {
                 {seed.code}
               </div>
               <div class="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-mc-line text-xs">
-                <span class="text-mc-text-3 inline-flex items-center gap-1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-world"/></svg> {seed.biome || 'نامشخص'}</span>
-                <span class="text-mc-text-3 inline-flex items-center gap-1"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#icon-star"/></svg> {seed.rating ?? '—'}</span>
+                <span class="text-mc-text-3 inline-flex items-center gap-1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-world"/></svg> {seed.biome || 'نامشخص'}</span>
+                <span class="text-mc-text-3 inline-flex items-center gap-1"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="/website/sprites.svg#icon-star"/></svg> {seed.rating ?? '—'}</span>
                 <span class="text-mc-text-3">MC {seed.version}</span>
               </div>
             </div>
@@ -391,7 +391,7 @@ const badgeLetter = (code: string) => {
         <div class="flex items-start justify-between gap-3 mb-3">
           <div>
             <h2 id="finderTitle" class="text-lg font-extrabold flex items-center gap-2">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-search" /></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-search" /></svg>
               پیدا کردن سید
             </h2>
             <p class="text-xs text-mc-text-2 mt-1 leading-5">
@@ -399,7 +399,7 @@ const badgeLetter = (code: string) => {
             </p>
           </div>
           <button id="finderClose" type="button" class="icon-btn" aria-label="بستن پنجره پیدا کردن سید">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><use href="#icon-close" /></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><use href="/website/sprites.svg#icon-close" /></svg>
           </button>
         </div>
 

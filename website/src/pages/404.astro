@@ -15,7 +15,7 @@ const base = (p: string) => (p.startsWith('/') ? `${BASE}${p.slice(1)}` : `${BAS
   <div class="error-page">
     <div class="creeper-block" role="img" aria-label="کریپر ماینکرفت">
       <svg width="120" height="120" viewBox="0 0 24 24" class="creeper-svg">
-        <use href="#icon-creeper" />
+        <use href="/website/sprites.svg#icon-creeper" />
       </svg>
     </div>
 
@@ -29,15 +29,15 @@ const base = (p: string) => (p.startsWith('/') ? `${BASE}${p.slice(1)}` : `${BAS
       </p>
       <div class="error-actions">
         <a href={base('/')} class="mc-btn" data-route>
-          <svg width="14" height="14"><use href="#icon-home" /></svg>
+          <svg width="14" height="14"><use href="/website/sprites.svg#icon-home" /></svg>
           بازگشت به خانه
         </a>
         <a href={base('/mods')} class="mc-btn ghost" data-route>
-          <svg width="14" height="14"><use href="#icon-cube" /></svg>
+          <svg width="14" height="14"><use href="/website/sprites.svg#icon-cube" /></svg>
           دیدن افزونه‌ها
         </a>
         <a href={base('/search')} class="mc-btn gold small" data-route>
-          <svg width="14" height="14"><use href="#icon-search" /></svg>
+          <svg width="14" height="14"><use href="/website/sprites.svg#icon-search" /></svg>
           جستجو در سایت
         </a>
       </div>

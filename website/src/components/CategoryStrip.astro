@@ -27,7 +27,7 @@ const catCounts = categories.map((c) => ({
     <h2 class="text-xl font-extrabold text-mc-text">دسته‌بندی‌ها</h2>
     <a href={base('/categories')} class="text-sm text-mc-grass-2 hover:underline flex items-center gap-1">
       <span>همه</span>
-      <svg width="12" height="12"><use href="#icon-chevron-left" /></svg>
+      <svg width="12" height="12"><use href="/website/sprites.svg#icon-chevron-left" /></svg>
     </a>
   </div>
 
@@ -38,7 +38,7 @@ const catCounts = categories.map((c) => ({
         class="mc-panel hoverable group flex flex-col items-center text-center p-4"
       >
         <svg width="32" height="32" class="text-mc-grass-2 mb-2">
-          <use href={`#${cat.icon_id}`} />
+          <use href={`/website/sprites.svg#${cat.icon_id}`} />
         </svg>
         <span class="text-sm font-bold text-mc-text group-hover:text-mc-grass-2">{cat.name}</span>
         <span class="text-xs text-mc-text-3 mt-1">{cat.count} مود</span>

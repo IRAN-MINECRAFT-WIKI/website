@@ -117,7 +117,7 @@ const searchHaystack = searchHaystackParts.join(' ').toLowerCase();
           onerror={`this.style.display='none'; this.nextElementSibling.style.display='inline-block';`}
         />
         <svg width="28" height="28" viewBox="0 0 16 16" shape-rendering="crispEdges" style="display: none; image-rendering: pixelated;">
-          <use href={`#${pixelIcon}`} />
+          <use href={`/website/sprites.svg#${pixelIcon}`} />
         </svg>
       </span>
     </div>
@@ -127,7 +127,7 @@ const searchHaystack = searchHaystackParts.join(' ').toLowerCase();
     <!-- Meta -->
     <div class="mod-meta">
       <a href={base(`/categories/${mod.category}`)} class="mod-cat">
-        <svg width="14" height="14"><use href={`#${catIcon}`} /></svg>
+        <svg width="14" height="14"><use href={`/website/sprites.svg#${catIcon}`} /></svg>
         <span>{mod.catName || cat?.name}</span>
       </a>
       <span class="mod-size">{mod.size || '—'}</span>

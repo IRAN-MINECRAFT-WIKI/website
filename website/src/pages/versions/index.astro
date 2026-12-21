@@ -58,7 +58,7 @@ function faNum(n: number | string): string {
   <!-- Java Edition section -->
   <section class="mb-10" id="java-section" data-platform-section="java">
     <div class="flex items-center gap-3 mb-4">
-      <span class="shrink-0"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-computer"/></svg></span>
+      <span class="shrink-0"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-computer"/></svg></span>
       <div>
         <h2 class="text-xl font-extrabold">Java Edition (نسخه‌ی کامپیوتر)</h2>
         <p class="text-xs text-mc-text-3">{faNum(javaVersions.length)} نسخه از Classic تا 26.3</p>
@@ -88,7 +88,7 @@ function faNum(n: number | string): string {
                 onerror={`this.style.display='none'; var s=this.nextElementSibling; if(s){s.style.display='inline-block';}`}
               />
               <svg width="40" height="40" viewBox="0 0 16 16" shape-rendering="crispEdges" style="display: none; image-rendering: pixelated;">
-                <use href={`#${v.icon}`} />
+                <use href={`/website/sprites.svg#${v.icon}`} />
               </svg>
             </span>
             <div class="flex-1 min-w-0">
@@ -108,7 +108,7 @@ function faNum(n: number | string): string {
           </div>
           <p class="text-xs text-mc-text-2 mb-3 line-clamp-2">{v.summary}</p>
           <div class="flex items-center justify-between text-[10px] text-mc-text-3 border-t border-mc-line pt-2">
-            <span class="inline-flex items-center gap-1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-calendar"/></svg> {v.releaseDate}</span>
+            <span class="inline-flex items-center gap-1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-calendar"/></svg> {v.releaseDate}</span>
             <span>Java Edition</span>
           </div>
         </a>
@@ -119,7 +119,7 @@ function faNum(n: number | string): string {
   <!-- Bedrock Edition section -->
   <section class="mb-10" id="bedrock-section" data-platform-section="bedrock">
     <div class="flex items-center gap-3 mb-4">
-      <span class="shrink-0"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-mobile"/></svg></span>
+      <span class="shrink-0"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-mobile"/></svg></span>
       <div>
         <h2 class="text-xl font-extrabold">Bedrock Edition (موبایل/کنسول/Win10)</h2>
         <p class="text-xs text-mc-text-3">{faNum(bedrockVersions.length)} نسخه از 0.9.0 تا 26.50</p>
@@ -149,7 +149,7 @@ function faNum(n: number | string): string {
                 onerror={`this.style.display='none'; var s=this.nextElementSibling; if(s){s.style.display='inline-block';}`}
               />
               <svg width="40" height="40" viewBox="0 0 16 16" shape-rendering="crispEdges" style="display: none; image-rendering: pixelated;">
-                <use href={`#${v.icon}`} />
+                <use href={`/website/sprites.svg#${v.icon}`} />
               </svg>
             </span>
             <div class="flex-1 min-w-0">
@@ -169,8 +169,8 @@ function faNum(n: number | string): string {
           </div>
           <p class="text-xs text-mc-text-2 mb-3 line-clamp-2">{v.summary}</p>
           <div class="flex items-center justify-between text-[10px] text-mc-text-3 border-t border-mc-line pt-2">
-            <span class="inline-flex items-center gap-1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-calendar"/></svg> {v.releaseDate}</span>
-            <span class="inline-flex items-center gap-1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-mobile"/></svg> Bedrock</span>
+            <span class="inline-flex items-center gap-1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-calendar"/></svg> {v.releaseDate}</span>
+            <span class="inline-flex items-center gap-1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/website/sprites.svg#icon-mobile"/></svg> Bedrock</span>
           </div>
         </a>
       ))}

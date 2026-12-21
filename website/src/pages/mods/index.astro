@@ -70,7 +70,7 @@ const ldItemList = itemListJsonLd(
           class="w-full bg-mc-bg-2 border border-mc-line px-4 py-2.5 pr-10 text-sm text-mc-text focus:border-mc-grass-2 outline-none"
         />
         <span class="absolute right-3 top-1/2 -translate-y-1/2 text-mc-text-3">
-          <svg width="16" height="16"><use href="#icon-search" /></svg>
+          <svg width="16" height="16"><use href="/website/sprites.svg#icon-search" /></svg>
         </span>
       </div>
       <select id="sortSelect" class="bg-mc-bg-2 border border-mc-line px-3 py-2.5 text-sm text-mc-text">
@@ -85,7 +85,7 @@ const ldItemList = itemListJsonLd(
         const count = mods.filter(m => m.category === cat.id).length;
         return (
           <button class="mc-chip" data-cat={cat.id}>
-            <svg width="12" height="12"><use href={`#${catIconMap[cat.id] || 'icon-cube'}`} /></svg>
+            <svg width="12" height="12"><use href={`/website/sprites.svg#${catIconMap[cat.id] || 'icon-cube'}`} /></svg>
             <span>{cat.name}</span>
             <span class="opacity-50">({count})</span>
           </button>
@@ -233,7 +233,7 @@ const ldItemList = itemListJsonLd(
       svg.style.display = 'none';
       svg.style.imageRendering = 'pixelated';
       var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-      use.setAttribute('href', '#px-crafting-table');
+      use.setAttribute('href', '/website/sprites.svg#px-crafting-table');
       svg.appendChild(use);
       timg.addEventListener('error', function () {
         timg.style.display = 'none';
@@ -255,7 +255,7 @@ const ldItemList = itemListJsonLd(
       csvg.setAttribute('width', '14');
       csvg.setAttribute('height', '14');
       var cuse = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-      cuse.setAttribute('href', '#' + (CAT_ICON[m.category] || 'icon-cube'));
+      cuse.setAttribute('href', '/website/sprites.svg#' + (CAT_ICON[m.category] || 'icon-cube'));
       csvg.appendChild(cuse);
       cat.appendChild(csvg);
       var cspan = document.createElement('span');
