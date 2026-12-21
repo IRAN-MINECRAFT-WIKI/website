@@ -213,6 +213,7 @@ const ldItemList = itemListJsonLd(
       var h3 = el('h3', 'mod-title');
       var link = el('a', 'mod-title-link');
       link.href = PAGE_BASE + 'mods/' + m.id;
+      link.setAttribute('dir', 'auto');
       link.textContent = m.nameFa;
       h3.appendChild(link);
       header.appendChild(h3);

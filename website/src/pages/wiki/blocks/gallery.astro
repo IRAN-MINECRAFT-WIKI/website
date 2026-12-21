@@ -60,6 +60,18 @@ function buildCard(b: (typeof blocks)[number]): CardEntry {
 }
 
 const allCards: CardEntry[] = blocks.map(buildCard);
+
+// RESTYLE 2026-12-21 (audit: "gallery starts with colorless water — default
+// alphabetical sort is meaningless"): order by category (building first,
+// then natural, ore, ...) and English name inside each category. 'other'
+// goes last.
+const CAT_ORDER = new Map(BLOCK_CATEGORIES.map((c, i) => [c.id, i]));
+allCards.sort(
+  (a, b) =>
+    (CAT_ORDER.get(a.category) ?? 99) - (CAT_ORDER.get(b.category) ?? 99) ||
+    a.nameEn.localeCompare(b.nameEn)
+);
+
 const PER_PAGE = 24;
 const totalPages = Math.max(1, Math.ceil(allCards.length / PER_PAGE));
 // first page — the ONLY part that goes into the HTML
@@ -156,7 +168,7 @@ const ldItemList = itemListJsonLd(
             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=this.getAttribute('data-fallback');}else{this.style.opacity=0.25;}"
           />
         </div>
-        <h3 class="text-sm font-bold text-mc-text group-hover:text-mc-grass-2 leading-tight mb-1">{b.nameFa}</h3>
+        <h3 class="text-sm font-bold text-mc-text group-hover:text-mc-grass-2 leading-tight mb-1" dir="auto">{b.nameFa}</h3>
         <p class="text-[10px] text-mc-text-3" dir="ltr">{b.nameEn}</p>
         <span class="mc-chip mt-2 inline-block text-[10px]">{b.catIcon} {b.catName}</span>
       </a>
@@ -256,6 +268,7 @@ const ldItemList = itemListJsonLd(
 
       var h3 = document.createElement('h3');
       h3.className = 'text-sm font-bold text-mc-text group-hover:text-mc-grass-2 leading-tight mb-1';
+      h3.setAttribute('dir', 'auto');
       h3.textContent = c.nameFa;
 
       var en = document.createElement('p');

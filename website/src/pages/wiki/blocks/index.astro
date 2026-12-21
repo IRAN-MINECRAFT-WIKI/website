@@ -218,6 +218,7 @@ for (const c of BLOCK_CATEGORIES) {
 
       var h3 = document.createElement('h3');
       h3.className = 'text-sm font-bold text-mc-text group-hover:text-mc-grass-2 leading-tight mb-1';
+      h3.setAttribute('dir', 'auto');
       h3.textContent = b.nameFa;
       a.appendChild(h3);
       var en = document.createElement('p');

@@ -60,14 +60,16 @@ img.pixel-img {
     --redstone: #ff3b3b;
     --emerald: #17dd62;
 
-    /* Glass effect — desktop (premium) */
-    --glass-bg: rgba(28, 28, 52, 0.65);
+    /* Glass effect — desktop (premium)
+       RESTYLE 2026-12-21: raised panel opacity + border so panels actually
+       separate from the page background (audit: "navy on navy") */
+    --glass-bg: rgba(30, 31, 62, 0.88);
     --glass-blur: 16px;
-    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.13);
     --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
 
     /* Mobile: lighter glass (less blur, more solid colors for performance + readability) */
-    --glass-bg-mobile: rgba(28, 28, 52, 0.92);
+    --glass-bg-mobile: rgba(30, 31, 62, 0.94);
     --glass-blur-mobile: 8px;
 
     --font: 'Rooyin', system-ui, sans-serif;
@@ -830,20 +832,20 @@ img.pixel-img {
    ============================================ */
 
 @media (min-width: 1024px) {
-  /* Stronger glass effect with multiple layers */
+  /* Stronger glass effect with multiple layers (restyle: separated panels) */
   .mc-panel {
     background: linear-gradient(
       135deg,
-      rgba(28, 28, 52, 0.7) 0%,
-      rgba(36, 36, 69, 0.65) 100%
+      rgba(31, 32, 64, 0.92) 0%,
+      rgba(38, 38, 76, 0.88) 100%
     );
   }
 
   .mc-card {
     background: linear-gradient(
       135deg,
-      rgba(28, 28, 52, 0.65) 0%,
-      rgba(36, 36, 69, 0.6) 100%
+      rgba(30, 31, 62, 0.9) 0%,
+      rgba(37, 37, 74, 0.85) 100%
     );
   }
 }

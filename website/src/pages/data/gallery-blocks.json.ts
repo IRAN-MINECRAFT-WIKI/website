@@ -56,6 +56,15 @@ export const GET: APIRoute = async () => {
     };
   });
 
+  // RESTYLE 2026-12-21: same meaningful ordering as the gallery page —
+  // categories first (building, natural, ore, ...), 'other' last.
+  const catOrder = new Map(BLOCK_CATEGORIES.map((c, i) => [c.id, i]));
+  cards.sort(
+    (a, b) =>
+      (catOrder.get(a.category) ?? 99) - (catOrder.get(b.category) ?? 99) ||
+      a.nameEn.localeCompare(b.nameEn)
+  );
+
   const payload = {
     v: 1,
     total: cards.length,
