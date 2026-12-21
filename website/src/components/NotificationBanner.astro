@@ -1,0 +1,162 @@
+---
+/**
+ * NotificationBanner — site-wide announcement banner.
+ *
+ * Fetches /data/notifications.json (cache-busted, tiny file) on every page
+ * load and shows the newest active notification. Visitors can dismiss it
+ * (persisted in localStorage by notification id, so a NEW notification
+ * always shows up again). Because the fetch happens on every visit, anything
+ * published from MineBed Studio appears without any caching issues.
+ *
+ * Works with the Astro View Transitions router (astro:page-load fires on
+ * first load and after every client-side swap).
+ */
+const SITE_BASE = import.meta.env.BASE_URL; // '/website/' on GitHub Pages
+
+const TYPES = {
+  info: { icon: '📣', ring: 'border-emerald-500/40', bg: 'bg-emerald-500/10', text: 'text-emerald-300' },
+  success: { icon: '✅', ring: 'border-lime-500/40', bg: 'bg-lime-500/10', text: 'text-lime-300' },
+  warning: { icon: '⚠️', ring: 'border-amber-500/40', bg: 'bg-amber-500/10', text: 'text-amber-300' },
+};
+---
+
+<div id="notif-banner" class="notif-banner" hidden>
+  <div id="notif-card" class="notif-card" dir="rtl">
+    <span id="notif-icon" class="notif-icon" aria-hidden="true">📣</span>
+    <div class="notif-body">
+      <p id="notif-title" class="notif-title"></p>
+      <p id="notif-text" class="notif-text"></p>
+      <a id="notif-link" class="notif-link" hidden href="#" rel="noopener"></a>
+    </div>
+    <button type="button" id="notif-close" class="notif-close" aria-label="بستن اعلان">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script is:inline define:vars={{ BASE: SITE_BASE, TYPES: Object.fromEntries(Object.entries(TYPES).map(([k, v]) => [k, { icon: v.icon, ring: v.ring, bg: v.bg, text: v.text }])) }}>
+  (function () {
+    'use strict';
+    var DATA_URL = BASE + 'data/notifications.json';
+    var DISMISS_KEY = 'mb_notif_dismissed';
+    var el = document.getElementById('notif-banner');
+    if (!el) return;
+
+    function dismissed() {
+      try { return localStorage.getItem(DISMISS_KEY) || ''; } catch (e) { return ''; }
+    }
+    function paint(n) {
+      var t = (TYPES[n.type] || TYPES.info);
+      var card = document.getElementById('notif-card');
+      card.className = 'notif-card ' + t.ring + ' ' + t.bg;
+      document.getElementById('notif-icon').textContent = t.icon;
+      var titleEl = document.getElementById('notif-title');
+      var textEl = document.getElementById('notif-text');
+      titleEl.textContent = n.title || '';
+      textEl.textContent = n.body || '';
+      titleEl.hidden = !n.title;
+      textEl.hidden = !n.body;
+      var link = document.getElementById('notif-link');
+      if (n.link) {
+        link.href = n.link;
+        link.textContent = n.linkLabel || 'مشاهده';
+        link.hidden = false;
+      } else {
+        link.hidden = true;
+      }
+      el.classList.remove('notif-in');
+      el.hidden = false;
+      // animate in on the next frame so the transition runs
+      requestAnimationFrame(function () { el.classList.add('notif-in'); });
+    }
+    function show(n) {
+      var same = el.getAttribute('data-current-id') === String(n.id || '');
+      if (same && !el.hidden) return; // already showing this one (post-swap)
+      el.setAttribute('data-current-id', String(n.id || ''));
+      paint(n);
+    }
+    function init() {
+      fetch(DATA_URL + (DATA_URL.indexOf('?') >= 0 ? '&' : '?') + 'r=' + Date.now(), { credentials: 'same-origin' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) {
+          var list = (d && d.notifications) || [];
+          var active = list.filter(function (n) { return n && n.active !== false; })
+            .sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+          if (!active.length) { el.hidden = true; return; }
+          var n = active[0];
+          if (dismissed() === String(n.id || '')) { el.hidden = true; return; }
+          show(n);
+        })
+        .catch(function () { /* no data yet — stay hidden */ });
+    }
+
+    var close = document.getElementById('notif-close');
+    close.addEventListener('click', function () {
+      var id = el.getAttribute('data-current-id') || '';
+      try { localStorage.setItem(DISMISS_KEY, id); } catch (e) {}
+      el.hidden = true;
+    });
+
+    // astro:page-load fires on first load AND after every View Transition swap
+    document.addEventListener('astro:page-load', init);
+  })();
+</script>
+
+<style>
+  .notif-banner {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    padding: 0 12px;
+    transform: translateY(-100%);
+    transition: transform 0.35s cubic-bezier(0.34, 1.3, 0.5, 1);
+  }
+  .notif-banner.notif-in { transform: translateY(0); }
+  @media (min-width: 640px) { .notif-banner { padding: 0 16px; } }
+
+  .notif-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 1400px;
+    margin: 8px auto 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border-width: 1px;
+    border-style: solid;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+  }
+  .notif-icon { font-size: 18px; line-height: 1.4; }
+  .notif-body { flex: 1; min-width: 0; }
+  .notif-title { margin: 0; font-size: 13px; font-weight: 800; color: #f1f5f9; }
+  .notif-text { margin: 2px 0 0; font-size: 12px; line-height: 1.7; color: #cbd5e1; overflow-wrap: anywhere; }
+  .notif-link {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 3px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #052e16;
+    background: #7cc84a;
+    text-decoration: none;
+  }
+  .notif-link:hover { background: #8fdb5c; }
+  .notif-close {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-top: 2px;
+    border-radius: 8px;
+    color: #94a3b8;
+    background: rgb(255 255 255 / 0.06);
+    cursor: pointer;
+    transition: color 0.15s, background 0.15s;
+  }
+  .notif-close:hover { color: #f1f5f9; background: rgb(255 255 255 / 0.12); }
+</style>

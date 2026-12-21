@@ -12,6 +12,7 @@ import ParticleEffects from '@components/ParticleEffects.astro';
 import Icons from '@components/icons.astro';
 import PixelSprites from '@components/pixel-sprites.astro';
 import BrowserWarning from '@components/BrowserWarning.astro';
+import NotificationBanner from '@components/NotificationBanner.astro';
 import { siteConfig } from '@/lib/data';
 import { buildHeadMeta, type SeoMeta, websiteJsonLd, organizationJsonLd } from '@/lib/seo';
 
@@ -280,6 +281,7 @@ const orgLd = organizationJsonLd();
     <Preloader />
 
     <Header />
+    <NotificationBanner />
     <main id="main-content" class="flex-1 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <slot />
     </main>
