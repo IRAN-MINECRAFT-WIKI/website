@@ -49,6 +49,19 @@ function writeJSON(key, val) {
   try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
 }
 
+// sessionStorage cache — survives Astro View-Transition module re-instantiation
+// (same tab, same session). Without it, every VT navigation created a fresh
+// module instance whose in-memory cache was empty → a new Worker request on
+// every page. With it, ONE Worker fetch per 5 min per tab, no matter how many
+// pages the visitor opens.
+function readSessionJSON(key, fallback) {
+  try { return JSON.parse(sessionStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+}
+function writeSessionJSON(key, val) {
+  try { sessionStorage.setItem(key, JSON.stringify(val)); } catch {}
+}
+const SESSION_STATS_KEY = 'mb:stats:session';
+
 // Tiny seeded PRNG for reproducible seed history.
 function mulberry32(seed) {
   return function () {
@@ -71,6 +84,13 @@ async function fetchRemoteStats() {
   if (cachedRemoteStats && now - lastFetchTime < FETCH_CACHE_MS) {
     return cachedRemoteStats;
   }
+  // 2nd layer: sessionStorage cache (survives VT swaps / module re-instantiation)
+  const session = readSessionJSON(SESSION_STATS_KEY, null);
+  if (session && session.stats && now - (session.t || 0) < FETCH_CACHE_MS) {
+    cachedRemoteStats = session.stats;
+    lastFetchTime = session.t || now;
+    return cachedRemoteStats;
+  }
   try {
     const res = await fetch(`${API_BASE}/api/stats`, {
       headers: { 'Accept': 'application/json' },
@@ -91,6 +111,7 @@ async function fetchRemoteStats() {
     };
     cachedRemoteStats = stats;
     lastFetchTime = now;
+    writeSessionJSON(SESSION_STATS_KEY, { stats, t: now });
     // Cache last-known-good for fallback when Worker is rate-limited.
     writeJSON(K_LAST_GOOD, stats);
     return stats;

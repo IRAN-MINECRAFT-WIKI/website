@@ -16,22 +16,23 @@ function faNum(n: number | string): string {
   return String(n).replace(/\d/g, (d) => map[+d]!);
 }
 
-// Precompute the 3D render URL + flat-PNG fallback for every block.
-// Render URL: HuggingFace blocks-render/<id>.png (real 3D render).
-// Fallback chain on error: HF flat PNG → local 3D render (.webp) → local flat PNG.
+// PERF (2026-12-21 audit fix): this page used to render ALL ~1000 block
+// cards into the HTML → 1.4MB / 1002 <img> tags, even though only one page
+// was visible and "pagination" just toggled display:none on the rest. Now
+// the server ships ONLY the first 24 cards; later pages stream in from the
+// cacheable static JSON at /data/gallery-blocks.json (24 per page).
 type CardEntry = {
   id: string;
   nameEn: string;
   nameFa: string;
   category: string;
-  icon: string;
-  renderUrl: string | null;
-  fallbackUrl: string;
   catName: string;
   catIcon: string;
+  renderUrl: string | null;
+  fallbackUrl: string;
 };
 
-const cards: CardEntry[] = blocks.map((b) => {
+function buildCard(b: (typeof blocks)[number]): CardEntry {
   const clean = b.icon.replace(/^px-/, '').replace(/-face$/, '');
   const renderUrl = blockRenderUrl(clean);
 
@@ -51,16 +52,18 @@ const cards: CardEntry[] = blocks.map((b) => {
     nameEn: b.nameEn,
     nameFa: b.nameFa,
     category: b.category,
-    icon: b.icon,
-    renderUrl,
-    fallbackUrl,
     catName: cat?.nameFa ?? b.category,
     catIcon: cat?.icon ?? '',
+    renderUrl,
+    fallbackUrl,
   };
-});
+}
 
-const PER_PAGE = 100;
-const totalPages = Math.max(1, Math.ceil(cards.length / PER_PAGE));
+const allCards: CardEntry[] = blocks.map(buildCard);
+const PER_PAGE = 24;
+const totalPages = Math.max(1, Math.ceil(allCards.length / PER_PAGE));
+// first page — the ONLY part that goes into the HTML
+const firstPage = allCards.slice(0, PER_PAGE);
 
 const breadcrumb = [
   { name: 'خانه', url: '/' },
@@ -71,14 +74,14 @@ const breadcrumb = [
 
 const ldBreadcrumb = breadcrumbJsonLd(breadcrumb);
 const ldItemList = itemListJsonLd(
-  cards.slice(0, PER_PAGE).map((b) => ({ name: b.nameFa, url: `/wiki/blocks/${b.id}` }))
+  firstPage.map((b) => ({ name: b.nameFa, url: `/wiki/blocks/${b.id}` }))
 );
 ---
 
 <BaseLayout
   path="/wiki/blocks/gallery"
   title="گالری رندر سه‌بعدی بلاک‌های ماینکرفت"
-  description={`گالری تصویری ${faNum(cards.length)} بلاک ماینکرفت با رندرهای سه‌بعدی — فیلتر دسته‌بندی، جستجو و صفحه‌بندی. نمایش بصری کامل بلاک‌های ساختمانی، طبیعی، معدنی، رداستون و کاربردی.`}
+  description={`گالری تصویری ${faNum(allCards.length)} بلاک ماینکرفت با رندرهای سه‌بعدی — فیلتر دسته‌بندی، جستجو و صفحه‌بندی. نمایش بصری کامل بلاک‌های ساختمانی، طبیعی، معدنی، رداستون و کاربردی.`}
 >
   <script type="application/ld+json" set:html={JSON.stringify(ldBreadcrumb)} />
   <script type="application/ld+json" set:html={JSON.stringify(ldItemList)} />
@@ -93,7 +96,7 @@ const ldItemList = itemListJsonLd(
       </a>
     </div>
     <p class="text-sm text-mc-text-2 leading-relaxed">
-      گالری تصویری <span class="font-bold text-mc-grass-2">{faNum(cards.length)} بلاک</span> ماینکرفت با رندرهای سه‌بعدی — در
+      گالری تصویری <span class="font-bold text-mc-grass-2">{faNum(allCards.length)} بلاک</span> ماینکرفت با رندرهای سه‌بعدی — در
       <span class="font-bold">{faNum(totalPages)}</span> صفحه، هر صفحه <span class="font-bold">{faNum(PER_PAGE)}</span> بلاک. روی هر بلاک کلیک کن تا به صفحه‌ی راهنمای کاملش بروی.
     </p>
   </div>
@@ -101,9 +104,9 @@ const ldItemList = itemListJsonLd(
   <!-- Filter toolbar -->
   <div class="mc-panel p-3 mb-5 flex flex-wrap items-center gap-3 sticky top-[var(--header-h,64px)] z-20">
     <div class="flex flex-wrap gap-2" id="blkChips">
-      <button class="mc-chip active" data-cat="all">همه ({faNum(cards.length)})</button>
+      <button class="mc-chip active" data-cat="all">همه ({faNum(allCards.length)})</button>
       {BLOCK_CATEGORIES.map((c) => {
-        const count = cards.filter((b) => b.category === c.id).length;
+        const count = allCards.filter((b) => b.category === c.id).length;
         return (
           <button class="mc-chip" data-cat={c.id}>
             {c.icon} {c.nameFa} ({faNum(count)})
@@ -123,12 +126,14 @@ const ldItemList = itemListJsonLd(
     </div>
   </div>
 
-  <!-- Gallery grid -->
+  <!-- Gallery grid — server renders ONLY the first 24 cards; the client
+       script swaps in later pages from /data/gallery-blocks.json -->
   <div
     class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3"
     id="blkGrid"
+    aria-live="polite"
   >
-    {cards.map((b) => (
+    {firstPage.map((b) => (
       <a
         href={base(`/wiki/blocks/${b.id}`)}
         class="mc-card hoverable group block p-3 text-center"
@@ -169,65 +174,126 @@ const ldItemList = itemListJsonLd(
     <span class="text-xs text-mc-text-2 text-center flex-1" id="blkPagerInfo"></span>
     <button id="blkNext" class="mc-btn small" type="button">بعدی ←</button>
   </div>
+
+  <!-- Boot data: first page as JSON so the client can re-render instantly
+       without re-reading the DOM; the full dataset arrives via the JSON file -->
+  <script type="application/json" id="galleryBoot" set:html={JSON.stringify({ perPage: PER_PAGE, total: allCards.length, cards: firstPage })} />
 </BaseLayout>
 
-<script is:inline>
+<script is:inline define:vars={{ GALLERY_DATA_URL: `${BASE}data/gallery-blocks.json` }}>
   (function () {
-    const grid = document.getElementById('blkGrid');
+    'use strict';
+    var grid = document.getElementById('blkGrid');
     if (!grid) return;
-    const allCards = Array.from(grid.querySelectorAll('[data-card]'));
-    const chips = document.querySelectorAll('#blkChips .mc-chip');
-    const searchInput = document.getElementById('blkSearch');
-    const prevBtn = document.getElementById('blkPrev');
-    const nextBtn = document.getElementById('blkNext');
-    const info = document.getElementById('blkPagerInfo');
-    const noResults = document.getElementById('blkNoResults');
-    const pager = document.getElementById('blkPager');
-    const PER_PAGE = 100;
 
-    const faMap = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-    function faNum(n) {
-      return String(n).replace(/\d/g, (d) => faMap[+d]);
-    }
+    var PER_PAGE = 24;
+    var faMap = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+    function faNum(n) { return String(n).replace(/\d/g, function (d) { return faMap[+d]; }); }
 
-    let curCat = 'all';
-    let curQuery = '';
-    let curPage = 1;
+    // boot from the embedded JSON (first page, identical to server markup)
+    var boot = null;
+    try { boot = JSON.parse(document.getElementById('galleryBoot').textContent); } catch (e) {}
+    var cards = (boot && boot.cards) || [];
+    if (boot && boot.perPage) PER_PAGE = boot.perPage;
+
+    var curCat = 'all';
+    var curQuery = '';
+    var curPage = 1;
+
+    var chips = document.querySelectorAll('#blkChips .mc-chip');
+    var searchInput = document.getElementById('blkSearch');
+    var prevBtn = document.getElementById('blkPrev');
+    var nextBtn = document.getElementById('blkNext');
+    var info = document.getElementById('blkPagerInfo');
+    var noResults = document.getElementById('blkNoResults');
+    var pager = document.getElementById('blkPager');
 
     function getFiltered() {
-      const q = curQuery.trim().toLowerCase();
-      return allCards.filter((c) => {
-        const cat = c.getAttribute('data-cat');
-        if (curCat !== 'all' && cat !== curCat) return false;
+      var q = curQuery.trim().toLowerCase();
+      return cards.filter(function (c) {
+        if (curCat !== 'all' && c.category !== curCat) return false;
         if (q) {
-          const hay = [
-            c.dataset.name || '',
-            c.dataset.en || '',
-            c.dataset.id || '',
-          ].join(' ').toLowerCase();
-          if (!hay.includes(q)) return false;
+          var hay = (c.nameFa + ' ' + c.nameEn + ' ' + c.id).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
         }
         return true;
       });
     }
 
-    function apply() {
-      const filtered = getFiltered();
-      const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+    function makeCard(c) {
+      var a = document.createElement('a');
+      a.className = 'mc-card hoverable group block p-3 text-center';
+      a.setAttribute('data-card', '');
+      a.setAttribute('data-cat', c.category);
+      // href: rebuild from the current URL so the /website/ base is right
+      var base = location.pathname.replace(/\/wiki\/blocks\/gallery.*$/, '/');
+      a.href = base + 'wiki/blocks/' + encodeURIComponent(c.id);
+      a.setAttribute('data-name', c.nameFa);
+      a.setAttribute('data-en', c.nameEn);
+      a.setAttribute('data-id', c.id);
+
+      var imgWrap = document.createElement('div');
+      imgWrap.className = 'aspect-square flex items-center justify-center mb-2 p-2 rounded bg-black/20';
+
+      var img = document.createElement('img');
+      img.src = c.renderUrl || c.fallbackUrl;
+      img.setAttribute('data-fallback', c.fallbackUrl);
+      img.alt = c.nameFa;
+      img.width = 120;
+      img.height = 120;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.className = 'pixel-img gallery-render w-full h-full object-contain';
+      img.addEventListener('error', function () {
+        if (!img.dataset.fb) {
+          img.dataset.fb = '1';
+          img.src = img.getAttribute('data-fallback') || '';
+        } else {
+          img.style.opacity = '0.25';
+        }
+      });
+      imgWrap.appendChild(img);
+
+      var h3 = document.createElement('h3');
+      h3.className = 'text-sm font-bold text-mc-text group-hover:text-mc-grass-2 leading-tight mb-1';
+      h3.textContent = c.nameFa;
+
+      var en = document.createElement('p');
+      en.className = 'text-[10px] text-mc-text-3';
+      en.setAttribute('dir', 'ltr');
+      en.textContent = c.nameEn;
+
+      var chip = document.createElement('span');
+      chip.className = 'mc-chip mt-2 inline-block text-[10px]';
+      chip.textContent = (c.catIcon || '') + ' ' + c.catName;
+
+      a.appendChild(imgWrap);
+      a.appendChild(h3);
+      a.appendChild(en);
+      a.appendChild(chip);
+      return a;
+    }
+
+    function render() {
+      var filtered = getFiltered();
+      var totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
       if (curPage > totalPages) curPage = totalPages;
       if (curPage < 1) curPage = 1;
 
-      const start = (curPage - 1) * PER_PAGE;
-      const end = start + PER_PAGE;
-      const visible = new Set(filtered.slice(start, end));
+      var start = (curPage - 1) * PER_PAGE;
+      var visible = filtered.slice(start, start + PER_PAGE);
 
-      allCards.forEach((c) => {
-        c.style.display = visible.has(c) ? '' : 'none';
-      });
+      // rebuild the grid with ONLY this page's cards (24 nodes — cheap)
+      grid.textContent = '';
+      var frag = document.createDocumentFragment();
+      visible.forEach(function (c) { frag.appendChild(makeCard(c)); });
+      grid.appendChild(frag);
 
-      const showStart = filtered.length === 0 ? 0 : start + 1;
-      const showEnd = Math.min(end, filtered.length);
-      info.innerHTML = `صفحه‌ی <b>${faNum(curPage)}</b> از <b>${faNum(totalPages)}</b> — نمایش <b>${faNum(showStart)} تا ${faNum(showEnd)}</b> از <b>${faNum(filtered.length)}</b> بلاک`;
+      var showStart = filtered.length === 0 ? 0 : start + 1;
+      var showEnd = Math.min(start + PER_PAGE, filtered.length);
+      info.innerHTML = 'صفحه‌ی <b>' + faNum(curPage) + '</b> از <b>' + faNum(totalPages)
+        + '</b> — نمایش <b>' + faNum(showStart) + ' تا ' + faNum(showEnd)
+        + '</b> از <b>' + faNum(filtered.length) + '</b> بلاک';
 
       prevBtn.disabled = curPage <= 1;
       nextBtn.disabled = curPage >= totalPages;
@@ -241,43 +307,56 @@ const ldItemList = itemListJsonLd(
     }
 
     function scrollTopToGrid() {
-      const top = grid.getBoundingClientRect().top + window.scrollY - 120;
-      window.scrollTo({ top, behavior: 'smooth' });
+      var top = grid.getBoundingClientRect().top + window.scrollY - 120;
+      window.scrollTo({ top: top, behavior: 'smooth' });
     }
 
-    chips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        chips.forEach((c) => c.classList.remove('active'));
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.classList.remove('active'); });
         chip.classList.add('active');
-        curCat = chip.dataset.cat || 'all';
+        curCat = chip.getAttribute('data-cat') || 'all';
         curPage = 1;
-        apply();
+        render();
       });
     });
 
     if (searchInput) {
-      searchInput.addEventListener('input', () => {
+      searchInput.addEventListener('input', function () {
         curQuery = searchInput.value;
         curPage = 1;
-        apply();
+        render();
       });
     }
 
-    prevBtn?.addEventListener('click', () => {
+    prevBtn.addEventListener('click', function () {
       if (curPage <= 1) return;
       curPage--;
-      apply();
+      render();
       scrollTopToGrid();
     });
-    nextBtn?.addEventListener('click', () => {
-      const totalPages = Math.max(1, Math.ceil(getFiltered().length / PER_PAGE));
+    nextBtn.addEventListener('click', function () {
+      var totalPages = Math.max(1, Math.ceil(getFiltered().length / PER_PAGE));
       if (curPage >= totalPages) return;
       curPage++;
-      apply();
+      render();
       scrollTopToGrid();
     });
 
-    apply();
+    render();
+
+    // Upgrade to the FULL dataset in the background (one cache-busted fetch;
+    // GitHub Pages caches the file for later visits). If it fails, the
+    // gallery still works with the first 24 cards the server shipped.
+    fetch(GALLERY_DATA_URL + (GALLERY_DATA_URL.indexOf('?') >= 0 ? '&' : '?') + 'r=' + Date.now(), { credentials: 'same-origin' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        if (d && Array.isArray(d.cards) && d.cards.length > cards.length) {
+          cards = d.cards;
+          render();
+        }
+      })
+      .catch(function () { /* stay on the server-shipped first page */ });
   })();
 </script>
 

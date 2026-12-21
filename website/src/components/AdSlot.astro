@@ -18,11 +18,38 @@ const { slotId = 'mediaad-default', format = 'banner', class: cls = '' } = Astro
     removes them from keyboard navigation so screen-reader/keyboard
     users don't accidentally land on external ad links. aria-hidden
     also hides the container from screen readers (ads are decorative). */}
+{/* PERF (2026-12-21): the slot keeps its reserved min-height from the very
+    first paint (zero CLS), but the dashed placeholder visuals only activate
+    after the visitor's FIRST interaction (scroll / pointer / key). Before
+    that the box renders as a quiet reserved space — no dashed border, no
+    label, no placeholder text — so the page looks finished immediately and
+    the ad area only "wakes up" once the user is actually engaged. */}
 <div class={`ad-slot ${format} ${cls}`} data-ad-slot={slotId} tabindex="-1" aria-hidden="true">
   <div id={slotId} class="ad-slot-content" data-ad-format={format} key={slotId}>
     <!-- Ad network will inject content here -->
   </div>
 </div>
+
+<script is:inline>
+  (function () {
+    if (window.__mbAdSlotLazy) return;
+    window.__mbAdSlotLazy = true;
+    var done = false;
+    function wake() {
+      if (done) return;
+      done = true;
+      document.querySelectorAll('.ad-slot').forEach(function (el) {
+        el.classList.add('ad-ready');
+      });
+      ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+        window.removeEventListener(ev, wake, { passive: true });
+      });
+    }
+    ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+      window.addEventListener(ev, wake, { passive: true });
+    });
+  })();
+</script>
 
 <style>
   .ad-slot {
@@ -37,7 +64,9 @@ const { slotId = 'mediaad-default', format = 'banner', class: cls = '' } = Astro
         rgba(255, 255, 255, 0.02) 12px,
         rgba(255, 255, 255, 0.02) 24px
       );
-    border: 2px dashed var(--line);
+    /* Lazy: quiet reserved space until first interaction — no dashed
+       "empty slot" box in the first paint (per the 2026-12-21 audit). */
+    border: 2px solid transparent;
     backdrop-filter: blur(8px);
     display: flex;
     align-items: center;
@@ -47,11 +76,15 @@ const { slotId = 'mediaad-default', format = 'banner', class: cls = '' } = Astro
     padding: 16px;
   }
 
-  .ad-slot:hover {
+  .ad-slot.ad-ready {
+    border: 2px dashed var(--line);
+  }
+
+  .ad-slot.ad-ready:hover {
     border-color: var(--grass-3);
   }
 
-  .ad-slot::before {
+  .ad-slot.ad-ready::before {
     content: 'تبلیغات';
     position: absolute;
     top: 6px;
@@ -79,8 +112,9 @@ const { slotId = 'mediaad-default', format = 'banner', class: cls = '' } = Astro
     position: relative;
   }
 
-  /* Fallback: if ad network didn't load, show a Minecraft-themed placeholder */
-  .ad-slot-content:empty::after {
+  /* Fallback: if ad network didn't load, show a Minecraft-themed placeholder
+     (only after the slot "wakes up" on first interaction) */
+  .ad-ready .ad-slot-content:empty::after {
     content: 'جای تبلیغ شما در اینجا — برای اطلاعات بیشتر با ما تماس بگیرید';
     display: flex;
     align-items: center;

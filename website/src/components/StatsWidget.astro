@@ -176,20 +176,21 @@ const base = (p: string) => (p.startsWith('/') ? `${BASE}${p.slice(1)}` : `${BAS
   function setupStatsWidget() {
     // Track this visit (sends heartbeat to Cloudflare Worker)
     trackVisit();
-    // Paint initial values (async — fetches from Worker)
+    // Paint initial values (async — served from the 5-min sessionStorage
+    // cache in analytics.js, so this is NOT a new network request on
+    // every View-Transition navigation anymore)
     paintWidget();
     // Re-paint on View Transitions
     document.addEventListener('astro:page-load', () => paintWidget());
-    // Heartbeat every 30s + refresh display
+    // PERF (2026-12-21): single 30s cycle (heartbeat + repaint from cache).
+    // The old 10s repaint interval made the module re-check every 10s and —
+    // before the session cache existed — produced extra Worker requests;
+    // combined with trackVisit + getStats that was ~3 Worker hits per page.
     if (!window.__mbStatsHB) {
       window.__mbStatsHB = setInterval(() => {
         heartbeat();
         paintWidget();
       }, 30_000);
-    }
-    // Also refresh display every 10s (fetches latest online count from Worker)
-    if (!window.__mbStatsRefresh) {
-      window.__mbStatsRefresh = setInterval(() => paintWidget(), 10_000);
     }
   }
 

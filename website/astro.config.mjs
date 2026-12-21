@@ -77,8 +77,13 @@ export default defineConfig({
     clientPrerender: true,
   },
   prefetch: {
-    prefetchAll: true,
-    defaultStrategy: 'viewport',
+    // PERF (2026-12-21): `prefetchAll + viewport` was downloading every
+    // linked page (183KB each) as soon as it scrolled into view — dozens of
+    // hidden MB on list pages like /wiki/blocks (343 links). Now links are
+    // prefetched on hover/touch only, which is when the user actually
+    // intends to navigate.
+    prefetchAll: false,
+    defaultStrategy: 'hover',
   },
 });
 

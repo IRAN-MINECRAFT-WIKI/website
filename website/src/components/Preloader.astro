@@ -95,8 +95,10 @@
       const el = document.getElementById('preloader');
       if (!el) return;
       if (el.classList.contains('done')) return;
-      // give one frame to paint, then hide
-      requestAnimationFrame(() => setTimeout(() => el.classList.add('done'), 300));
+      // PERF (2026-12-21): hide on the next paint — the old code waited an
+      // artificial extra 300ms AFTER the page was already usable, which just
+      // delayed first interaction for no reason.
+      requestAnimationFrame(() => el.classList.add('done'));
     }
 
     // Hide as soon as the DOM is parsed — NOT window.load. The load event
