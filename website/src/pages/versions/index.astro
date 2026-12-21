@@ -14,6 +14,15 @@ const breadcrumb = [
 
 const ldBreadcrumb = breadcrumbJsonLd(breadcrumb);
 
+// PERF (2026-12-21 audit fix): this page rendered ALL ~83 version cards
+// (~383KB HTML). Now each section server-renders only its first 8 cards;
+// later pages stream from /data/versions-list.json (8 per page per platform).
+const PER_PAGE = 8;
+const javaFirst = javaVersions.slice(0, PER_PAGE);
+const bedrockFirst = bedrockVersions.slice(0, PER_PAGE);
+const javaPages = Math.max(1, Math.ceil(javaVersions.length / PER_PAGE));
+const bedrockPages = Math.max(1, Math.ceil(bedrockVersions.length / PER_PAGE));
+
 // Persian digit conversion helper for inline use
 function faNum(n: number | string): string {
   const map = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
@@ -64,8 +73,8 @@ function faNum(n: number | string): string {
         <p class="text-xs text-mc-text-3">{faNum(javaVersions.length)} نسخه از Classic تا 26.3</p>
       </div>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {javaVersions.map((v) => (
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="javaGrid">
+      {javaFirst.map((v) => (
         <a
           href={base(`/versions/${v.id}`)}
           class="mc-panel hoverable group block p-5"
@@ -114,6 +123,12 @@ function faNum(n: number | string): string {
         </a>
       ))}
     </div>
+    <!-- Pagination (java) -->
+    <div class="mt-4 mc-panel p-3 flex items-center justify-between gap-3" id="javaPager">
+      <button id="javaPrev" class="mc-btn small ghost" type="button">→ قبلی</button>
+      <span class="text-xs text-mc-text-2 text-center flex-1" id="javaPagerInfo"></span>
+      <button id="javaNext" class="mc-btn small" type="button">بعدی ←</button>
+    </div>
   </section>
 
   <!-- Bedrock Edition section -->
@@ -125,8 +140,8 @@ function faNum(n: number | string): string {
         <p class="text-xs text-mc-text-3">{faNum(bedrockVersions.length)} نسخه از 0.9.0 تا 26.50</p>
       </div>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {bedrockVersions.map((v) => (
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="bedrockGrid">
+      {bedrockFirst.map((v) => (
         <a
           href={base(`/versions/${v.id}`)}
           class="mc-panel hoverable group block p-5"
@@ -175,6 +190,12 @@ function faNum(n: number | string): string {
         </a>
       ))}
     </div>
+    <!-- Pagination (bedrock) -->
+    <div class="mt-4 mc-panel p-3 flex items-center justify-between gap-3" id="bedrockPager">
+      <button id="bedrockPrev" class="mc-btn small ghost" type="button">→ قبلی</button>
+      <span class="text-xs text-mc-text-2 text-center flex-1" id="bedrockPagerInfo"></span>
+      <button id="bedrockNext" class="mc-btn small" type="button">بعدی ←</button>
+    </div>
   </section>
 
   <!-- Empty state shown when filters exclude everything -->
@@ -187,76 +208,224 @@ function faNum(n: number | string): string {
   <div class="my-6"><div id="pos-article-display-123588"></div></div>
 </BaseLayout>
 
-<script is:inline>
+<script is:inline define:vars={{ VERSIONS_DATA_URL: `${BASE}data/versions-list.json`, VERSIONS_PER_PAGE: PER_PAGE }}>
   (function () {
-    const chips = document.querySelectorAll('#verChips .mc-chip');
-    const javaSec = document.getElementById('java-section');
-    const bedSec = document.getElementById('bedrock-section');
-    const searchInput = document.getElementById('verSearch');
-    const noResults = document.getElementById('noResults');
+    'use strict';
+    var PER_PAGE = VERSIONS_PER_PAGE;
+    var faMap = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+    function fa(n) { return String(n).replace(/\d/g, function (d) { return faMap[+d]; }); }
+    function makeEl(tag, cls) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      return e;
+    }
+    function svgUse(size, id) {
+      var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      s.setAttribute('width', String(size));
+      s.setAttribute('height', String(size));
+      s.setAttribute('viewBox', '0 0 24 24');
+      s.setAttribute('fill', 'none');
+      s.setAttribute('stroke', 'currentColor');
+      s.setAttribute('stroke-width', '2');
+      s.setAttribute('stroke-linecap', 'round');
+      s.setAttribute('stroke-linejoin', 'round');
+      s.setAttribute('aria-hidden', 'true');
+      var u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      u.setAttribute('href', '/website/sprites.svg#' + id);
+      s.appendChild(u);
+      return s;
+    }
+    function pxSvg(iconId) {
+      var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      s.setAttribute('width', '40');
+      s.setAttribute('height', '40');
+      s.setAttribute('viewBox', '0 0 16 16');
+      s.setAttribute('shape-rendering', 'crispEdges');
+      s.style.display = 'none';
+      s.style.imageRendering = 'pixelated';
+      var u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      u.setAttribute('href', '/website/sprites.svg#' + iconId);
+      s.appendChild(u);
+      return s;
+    }
+
+    function makeCard(v, platform, base) {
+      var a = makeEl('a', 'mc-panel hoverable group block p-5');
+      a.href = base + 'versions/' + v.id;
+      a.setAttribute('data-platform', platform);
+      a.setAttribute('data-version', v.version || '');
+      a.setAttribute('data-codename', v.codename || '');
+      a.setAttribute('data-name', v.nameFa);
+      a.setAttribute('data-summary', v.summary || '');
+
+      var top = makeEl('div', 'flex items-start gap-3 mb-3');
+      var iconWrap = makeEl('span', 'shrink-0 inline-flex items-center justify-center w-12 h-12');
+      var img = makeEl('img', 'pixel-img');
+      img.src = base + 'textures/blocks/' + (v.icon || 'px-grass-block').replace('px-', '') + '.png';
+      img.alt = v.nameFa;
+      img.width = 40;
+      img.height = 40;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      var fallback = pxSvg(v.icon || 'px-grass-block');
+      img.addEventListener('error', function () {
+        img.style.display = 'none';
+        fallback.style.display = 'inline-block';
+      });
+      iconWrap.appendChild(img);
+      iconWrap.appendChild(fallback);
+      top.appendChild(iconWrap);
+
+      var infoWrap = makeEl('div', 'flex-1 min-w-0');
+      var badges = makeEl('div', 'flex items-center gap-2 mb-1 flex-wrap');
+      var h3 = makeEl('h3', 'text-lg font-extrabold text-mc-text group-hover:text-mc-grass-2');
+      h3.textContent = v.nameFa;
+      badges.appendChild(h3);
+      if (v.isLatest) {
+        var lb = makeEl('span', 'bg-mc-grass text-white text-[10px] font-pixel px-2 py-0.5');
+        lb.textContent = 'جدیدترین';
+        badges.appendChild(lb);
+      } else if (v.featured) {
+        var fb = makeEl('span', 'bg-mc-gold text-[#21160a] text-[10px] font-pixel px-2 py-0.5');
+        fb.textContent = 'ویژه';
+        badges.appendChild(fb);
+      }
+      infoWrap.appendChild(badges);
+      var ver = makeEl('p', 'text-xs text-mc-text-3');
+      ver.setAttribute('dir', 'ltr');
+      ver.style.textAlign = 'right';
+      ver.textContent = (v.version || '') + ' • ' + (v.codename || '');
+      infoWrap.appendChild(ver);
+      top.appendChild(infoWrap);
+      a.appendChild(top);
+
+      var sum = makeEl('p', 'text-xs text-mc-text-2 mb-3 line-clamp-2');
+      sum.textContent = v.summary || '';
+      a.appendChild(sum);
+
+      var foot = makeEl('div', 'flex items-center justify-between text-[10px] text-mc-text-3 border-t border-mc-line pt-2');
+      var date = makeEl('span', 'inline-flex items-center gap-1');
+      date.appendChild(svgUse(12, 'icon-calendar'));
+      date.appendChild(document.createTextNode(' ' + (v.releaseDate || '')));
+      foot.appendChild(date);
+      if (platform === 'bedrock') {
+        var plat = makeEl('span', 'inline-flex items-center gap-1');
+        plat.appendChild(svgUse(12, 'icon-mobile'));
+        plat.appendChild(document.createTextNode(' Bedrock'));
+        foot.appendChild(plat);
+      } else {
+        foot.appendChild(document.createTextNode('Java Edition'));
+      }
+      a.appendChild(foot);
+      return a;
+    }
+
+    var chips = document.querySelectorAll('#verChips .mc-chip');
+    var javaSec = document.getElementById('java-section');
+    var bedSec = document.getElementById('bedrock-section');
+    var searchInput = document.getElementById('verSearch');
+    var noResults = document.getElementById('noResults');
     if (!chips.length || !javaSec || !bedSec) return;
 
-    let curPlatform = 'all';
-    let curQuery = '';
+    var base = location.pathname.replace(/\/versions\/?$/, '/');
+    var data = { java: [], bedrock: [] };
+    var pages = { java: 1, bedrock: 1 };
+    var cur = { java: 1, bedrock: 1 };
+    var curPlatform = 'all';
+    var curQuery = '';
 
-    function applyFilter() {
-      const javaCards = javaSec.querySelectorAll('[data-platform="java"]');
-      const bedCards = bedSec.querySelectorAll('[data-platform="bedrock"]');
-      let visibleCount = 0;
+    var grids = {
+      java: document.getElementById('javaGrid'),
+      bedrock: document.getElementById('bedrockGrid'),
+    };
+    var pagers = {
+      java: document.getElementById('javaPager'),
+      bedrock: document.getElementById('bedrockPager'),
+    };
+    var btns = {
+      java: { prev: document.getElementById('javaPrev'), next: document.getElementById('javaNext'), info: document.getElementById('javaPagerInfo') },
+      bedrock: { prev: document.getElementById('bedrockPrev'), next: document.getElementById('bedrockNext'), info: document.getElementById('bedrockPagerInfo') },
+    };
 
-      function showCard(card) {
-        const q = curQuery.trim().toLowerCase();
-        if (q) {
-          const haystack = [
-            card.dataset.name || '',
-            card.dataset.codename || '',
-            card.dataset.version || '',
-            card.dataset.summary || '',
-          ].join(' ').toLowerCase();
-          if (!haystack.includes(q)) {
-            card.style.display = 'none';
-            return;
-          }
-        }
-        card.style.display = '';
-        visibleCount++;
-      }
-
-      if (curPlatform === 'java') {
-        javaSec.style.display = '';
-        bedSec.style.display = 'none';
-        javaCards.forEach(showCard);
-      } else if (curPlatform === 'bedrock') {
-        javaSec.style.display = 'none';
-        bedSec.style.display = '';
-        bedCards.forEach(showCard);
-      } else {
-        javaSec.style.display = '';
-        bedSec.style.display = '';
-        javaCards.forEach(showCard);
-        bedCards.forEach(showCard);
-      }
-
-      if (noResults) {
-        noResults.classList.toggle('hidden', visibleCount > 0);
-      }
+    function matches(v) {
+      var q = curQuery.trim().toLowerCase();
+      if (!q) return true;
+      var hay = (v.nameFa + ' ' + v.codename + ' ' + v.version + ' ' + v.summary).toLowerCase();
+      return hay.indexOf(q) !== -1;
     }
 
-    chips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        chips.forEach((c) => c.classList.remove('active'));
+    function renderSection(platform) {
+      var list = data[platform].filter(matches);
+      var totalPages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+      pages[platform] = totalPages;
+      if (cur[platform] > totalPages) cur[platform] = totalPages;
+      if (cur[platform] < 1) cur[platform] = 1;
+      var start = (cur[platform] - 1) * PER_PAGE;
+      var visible = list.slice(start, start + PER_PAGE);
+
+      var grid = grids[platform];
+      grid.textContent = '';
+      var frag = document.createDocumentFragment();
+      visible.forEach(function (v) { frag.appendChild(makeCard(v, platform, base)); });
+      grid.appendChild(frag);
+
+      var b = btns[platform];
+      b.info.innerHTML = 'صفحه‌ی <b>' + fa(cur[platform]) + '</b> از <b>' + fa(totalPages)
+        + '</b> — <b>' + fa(list.length) + '</b> نسخه';
+      pagers[platform].style.display = list.length > PER_PAGE ? '' : 'none';
+      b.prev.disabled = cur[platform] <= 1;
+      b.next.disabled = cur[platform] >= totalPages;
+      b.prev.classList.toggle('opacity-40', b.prev.disabled);
+      b.next.classList.toggle('opacity-40', b.next.disabled);
+    }
+
+    function render() {
+      var anyVisible = false;
+      ['java', 'bedrock'].forEach(function (p) {
+        var show = curPlatform === 'all' || curPlatform === p;
+        if (p === 'java') javaSec.style.display = show ? '' : 'none';
+        if (p === 'bedrock') bedSec.style.display = show ? '' : 'none';
+        if (show) {
+          renderSection(p);
+          anyVisible = anyVisible || data[p].some(matches);
+        }
+      });
+      if (noResults) noResults.classList.toggle('hidden', anyVisible);
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.classList.remove('active'); });
         chip.classList.add('active');
-        curPlatform = chip.dataset.platform || 'all';
-        applyFilter();
+        curPlatform = chip.getAttribute('data-platform') || 'all';
+        cur.java = 1;
+        cur.bedrock = 1;
+        if (data.java.length) render();
       });
     });
-
     if (searchInput) {
-      searchInput.addEventListener('input', () => {
+      searchInput.addEventListener('input', function () {
         curQuery = searchInput.value;
-        applyFilter();
+        cur.java = 1;
+        cur.bedrock = 1;
+        if (data.java.length) render();
       });
     }
+    btns.java.prev.addEventListener('click', function () { cur.java--; renderSection('java'); });
+    btns.java.next.addEventListener('click', function () { cur.java++; renderSection('java'); });
+    btns.bedrock.prev.addEventListener('click', function () { cur.bedrock--; renderSection('bedrock'); });
+    btns.bedrock.next.addEventListener('click', function () { cur.bedrock++; renderSection('bedrock'); });
+
+    fetch(VERSIONS_DATA_URL + '?r=' + Date.now(), { credentials: 'same-origin' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        if (d && Array.isArray(d.java) && d.java.length) {
+          data.java = d.java;
+          data.bedrock = d.bedrock || [];
+          render();
+        }
+      })
+      .catch(function () { /* keep the 8+8 server-rendered cards */ });
   })();
 </script>
 
