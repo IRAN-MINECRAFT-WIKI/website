@@ -107,10 +107,12 @@ for (const c of BLOCK_CATEGORIES) {
     </div>
   </div>
 
-  <!-- Per-category sections -->
+  <!-- Per-category sections — server renders the first 10 cards of each
+       section; /data/blocks-list.json completes the rest on the client
+       (PERF 2026-12-21: was ALL ~1000 cards = 614KB HTML) -->
   {BLOCK_CATEGORIES.map((c) => {
-    const items = blocksByCategory[c.id] || [];
-    if (items.length === 0) return null;
+    const items = (blocksByCategory[c.id] || []).slice(0, 10);
+    if ((blocksByCategory[c.id] || []).length === 0) return null;
     return (
       <section class="mb-10" id={`cat-${c.id}`} data-cat-section={c.id}>
         <div class="flex items-center gap-3 mb-4">
@@ -164,78 +166,127 @@ for (const c of BLOCK_CATEGORIES) {
   <div class="my-6"><div id="pos-article-display-123588"></div></div>
 </BaseLayout>
 
-<script is:inline>
+<script is:inline define:vars={{ BLOCKS_DATA_URL: `${BASE}data/blocks-list.json`, PAGE_BASE: BASE }}>
   (function () {
-    const chips = document.querySelectorAll('#blkChips .mc-chip');
-    const searchInput = document.getElementById('blkSearch');
-    const noResults = document.getElementById('blkNoResults');
-    const sections = document.querySelectorAll('[data-cat-section]');
+    'use strict';
+    var chips = document.querySelectorAll('#blkChips .mc-chip');
+    var searchInput = document.getElementById('blkSearch');
+    var noResults = document.getElementById('blkNoResults');
+    var sections = document.querySelectorAll('[data-cat-section]');
     if (!chips.length) return;
 
-    let curCat = 'all';
-    let curQuery = '';
+    var curCat = 'all';
+    var curQuery = '';
 
-    function applyFilter() {
-      const q = curQuery.trim().toLowerCase();
-      let visibleCount = 0;
+    // ---- client card builder (mirrors the server card markup) ----
+    function makeCard(b) {
+      var a = document.createElement('a');
+      a.className = 'mc-panel hoverable group block p-3 text-center';
+      a.href = PAGE_BASE + 'wiki/blocks/' + encodeURIComponent(b.id);
+      a.setAttribute('data-cat', b.category);
+      a.setAttribute('data-name', b.nameFa);
+      a.setAttribute('data-en', b.nameEn);
+      a.setAttribute('data-id', b.id);
 
-      sections.forEach((sec) => {
-        const catId = sec.getAttribute('data-cat-section');
-        const cards = sec.querySelectorAll('[data-cat]');
-        let visibleInSec = 0;
-        cards.forEach((card) => {
-          const cardCat = card.getAttribute('data-cat');
-          // category filter
-          if (curCat !== 'all' && cardCat !== curCat) {
-            card.style.display = 'none';
-            return;
-          }
-          // search filter
-          if (q) {
-            const haystack = [
-              card.dataset.name || '',
-              card.dataset.en || '',
-              card.dataset.id || '',
-            ].join(' ').toLowerCase();
-            if (!haystack.includes(q)) {
-              card.style.display = 'none';
-              return;
-            }
-          }
-          card.style.display = '';
-          visibleInSec++;
-          visibleCount++;
-        });
-        // hide the whole section if no visible cards in this category
-        if (curCat !== 'all' && curCat !== catId) {
-          sec.style.display = 'none';
-        } else if (visibleInSec === 0 && q) {
-          sec.style.display = 'none';
-        } else {
-          sec.style.display = '';
-        }
+      var wrap = document.createElement('div');
+      wrap.className = 'mx-auto mb-2 inline-flex items-center justify-center w-12 h-12';
+      var img = document.createElement('img');
+      img.src = b.img;
+      img.alt = b.nameFa;
+      img.width = 40;
+      img.height = 40;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.className = 'pixel-img';
+      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('width', '40');
+      svg.setAttribute('height', '40');
+      svg.setAttribute('viewBox', '0 0 16 16');
+      svg.setAttribute('shape-rendering', 'crispEdges');
+      svg.style.display = 'none';
+      svg.style.imageRendering = 'pixelated';
+      var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', '/website/sprites.svg#' + (b.icon.indexOf('px-') === 0 ? b.icon : 'px-' + b.icon));
+      svg.appendChild(use);
+      img.addEventListener('error', function () {
+        img.style.display = 'none';
+        svg.style.display = 'inline-block';
       });
+      wrap.appendChild(img);
+      wrap.appendChild(svg);
+      a.appendChild(wrap);
 
-      if (noResults) {
-        noResults.classList.toggle('hidden', visibleCount > 0);
-      }
+      var h3 = document.createElement('h3');
+      h3.className = 'text-sm font-bold text-mc-text group-hover:text-mc-grass-2 leading-tight mb-1';
+      h3.textContent = b.nameFa;
+      a.appendChild(h3);
+      var en = document.createElement('p');
+      en.className = 'text-[10px] text-mc-text-3';
+      en.setAttribute('dir', 'ltr');
+      en.textContent = b.nameEn;
+      a.appendChild(en);
+      return a;
     }
 
-    chips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        chips.forEach((c) => c.classList.remove('active'));
+    function applyFilter() {
+      var q = curQuery.trim().toLowerCase();
+      var visible = 0;
+      sections.forEach(function (sec) {
+        var cards = sec.querySelectorAll('a[data-cat]');
+        var shownInSection = 0;
+        cards.forEach(function (card) {
+          var show = curCat === 'all' || card.getAttribute('data-cat') === curCat;
+          if (show && q) {
+            var hay = ((card.getAttribute('data-name') || '') + ' ' + (card.getAttribute('data-en') || '') + ' ' + (card.getAttribute('data-id') || '')).toLowerCase();
+            if (hay.indexOf(q) === -1) show = false;
+          }
+          card.style.display = show ? '' : 'none';
+          if (show) { shownInSection++; visible++; }
+        });
+        sec.style.display = shownInSection === 0 ? 'none' : '';
+      });
+      if (noResults) noResults.classList.toggle('hidden', visible > 0);
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.classList.remove('active'); });
         chip.classList.add('active');
-        curCat = chip.dataset.cat || 'all';
+        curCat = chip.getAttribute('data-cat') || 'all';
         applyFilter();
       });
     });
-
     if (searchInput) {
-      searchInput.addEventListener('input', () => {
+      searchInput.addEventListener('input', function () {
         curQuery = searchInput.value;
         applyFilter();
       });
     }
+
+    applyFilter();
+
+    // Complete every section from the cached JSON (all blocks, tiny HTML)
+    fetch(BLOCKS_DATA_URL + '?r=' + Date.now(), { credentials: 'same-origin' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        if (!d || !Array.isArray(d.blocks)) return;
+        var byCat = {};
+        d.blocks.forEach(function (b) {
+          (byCat[b.category] = byCat[b.category] || []).push(b);
+        });
+        sections.forEach(function (sec) {
+          var cat = sec.getAttribute('data-cat-section');
+          var grid = sec.querySelector('.grid');
+          var list = byCat[cat];
+          if (!grid || !list || list.length === 0) return;
+          grid.textContent = '';
+          var frag = document.createDocumentFragment();
+          list.forEach(function (b) { frag.appendChild(makeCard(b)); });
+          grid.appendChild(frag);
+        });
+        applyFilter();
+      })
+      .catch(function () { /* keep the server-rendered first 10 per section */ });
   })();
 </script>
 
