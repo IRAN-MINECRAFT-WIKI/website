@@ -1,7 +1,7 @@
 ---
 // src/pages/seeds/my.astro
 // Personal saved seeds — backed by IndexedDB.
-// All seeds the user has saved via /seeds/create live here.
+// All seeds the user has saved via the Seed Finder (/seeds) live here.
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import BackButton from '@components/BackButton.astro';
@@ -32,7 +32,7 @@ const breadcrumb = [
       </p>
     </div>
     <div class="flex flex-wrap gap-2">
-      <a href={base('/seeds/create')} class="mc-btn">
+      <a href={base('/seeds')} class="mc-btn">
         ساخت سید جدید
       </a>
       <a href={base('/seeds')} class="mc-btn ghost">
@@ -68,7 +68,7 @@ const breadcrumb = [
     <p class="text-sm text-mc-text-2 mb-5">
       با ابزار «ساخت سید» می‌تونی سید دلخواهت رو با ویژگی‌های انتخابی بسازی و اینجا ذخیره کنی.
     </p>
-    <a href={base('/seeds/create')} class="mc-btn big">
+    <a href={base('/seeds')} class="mc-btn big">
       شروع ساخت سید
     </a>
   </section>

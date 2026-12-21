@@ -29,6 +29,15 @@ export default defineConfig({
     '/versions/1-18': '/website/versions/java-1-18',
     '/versions/1-17': '/website/versions/java-1-17',
     '/versions/1-16': '/website/versions/java-1-16',
+
+    // /seeds/create was the old (v1) seed tool — retired; everything now
+    // lives on the new Seed Finder at /seeds. Old links redirect there.
+    '/seeds/create': '/website/seeds',
+
+    // The seed-finder blog post is superseded by the live Seed Finder tool;
+    // the article itself is kept untouched in the content collection, only
+    // the route redirects readers to /seeds.
+    '/blog/seed-finder-minebed': '/website/seeds',
   },
   integrations: [
     mdx(),
@@ -55,7 +64,9 @@ export default defineConfig({
         !page.includes('/admin-minebed-control') &&
         !page.includes('/authors/') &&
         !page.includes('/tags/') &&
-        !page.includes('/categories/'),
+        !page.includes('/categories/') &&
+        !page.includes('/blog/seed-finder-minebed') &&
+        !page.includes('/seeds/create'),
     }),
   ],
   image: {
