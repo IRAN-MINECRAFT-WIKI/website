@@ -5,9 +5,153 @@
   "category_name": "All Advancements",
   "category_slug": "all-advancements",
   "miscellaneous": false,
-  "fetched_at": "2026-10-28T02:31:15.764891+00:00",
+  "fetched_at": "2026-12-21T02:29:21.485290+00:00",
   "count": 100,
   "runs": [
+    {
+      "id": "me55v83m",
+      "weblink": "https://www.speedrun.com/mc/runs/me55v83m",
+      "category": "All Advancements",
+      "platform": "Java",
+      "time_primary": 52533.077,
+      "time_display": "14h 35m 33s 77ms",
+      "date": "2026-10-23",
+      "players": [
+        "Nolinlc"
+      ],
+      "seed": "-5982098398575108136",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "RSG"
+    },
+    {
+      "id": "y84l7l5z",
+      "weblink": "https://www.speedrun.com/mc/runs/y84l7l5z",
+      "category": "All Advancements",
+      "platform": "Java",
+      "time_primary": 21411.864,
+      "time_display": "5h 56m 51s 864ms",
+      "date": "2026-10-17",
+      "players": [
+        "pineapple_pie"
+      ],
+      "seed": "-3716173325221749134",
+      "verified": true,
+      "version": "26.3",
+      "seed_type": "RSG"
+    },
+    {
+      "id": "z0428q4y",
+      "weblink": "https://www.speedrun.com/mc/runs/z0428q4y",
+      "category": "All Advancements",
+      "platform": "Java",
+      "time_primary": 22815.488,
+      "time_display": "6h 20m 15s 488ms",
+      "date": "2026-10-23",
+      "players": [
+        "Th1nk"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "RSG"
+    },
+    {
+      "id": "zg01jqnm",
+      "weblink": "https://www.speedrun.com/mc/runs/zg01jqnm",
+      "category": "All Advancements",
+      "platform": "Java",
+      "time_primary": 9934.46,
+      "time_display": "2h 45m 34s 460ms",
+      "date": "2026-10-23",
+      "players": [
+        "Lathil"
+      ],
+      "seed": "5058530543000151983",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "RSG"
+    },
+    {
+      "id": "mrpwve8z",
+      "weblink": "https://www.speedrun.com/mc/runs/mrpwve8z",
+      "category": "All Advancements",
+      "platform": "Java",
+      "time_primary": 25441.172,
+      "time_display": "7h 4m 1s 172ms",
+      "date": "2026-10-22",
+      "players": [
+        "sissmile123"
+      ],
+      "seed": "3702918369301101212",
+      "verified": true,
+      "version": "1.21.6",
+      "seed_type": "RSG"
+    },
+    {
+      "id": "zpevd0ny",
+      "weblink": "https://www.speedrun.com/mc/runs/zpevd0ny",
+      "category": "All Advancements",
+      "platform": "Java",
+      "time_primary": 24175.847,
+      "time_display": "6h 42m 55s 847ms",
+      "date": "2026-10-21",
+      "players": [
+        "Th1nk"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "RSG"
+    },
+    {
+      "id": "ylw2enrz",
+      "weblink": "https://www.speedrun.com/mc/runs/ylw2enrz",
+      "category": "All Advancements",
+      "platform": "Java",
+      "time_primary": 11789.115,
+      "time_display": "3h 16m 29s 115ms",
+      "date": "2026-10-20",
+      "players": [
+        "otter_315"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "RSG"
+    },
+    {
+      "id": "zg013vem",
+      "weblink": "https://www.speedrun.com/mc/runs/zg013vem",
+      "category": "All Advancements",
+      "platform": "Java",
+      "time_primary": 11431.27,
+      "time_display": "3h 10m 31s 270ms",
+      "date": "2026-10-18",
+      "players": [
+        "nisoc"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "RSG"
+    },
+    {
+      "id": "y24rll6z",
+      "weblink": "https://www.speedrun.com/mc/runs/y24rll6z",
+      "category": "All Advancements",
+      "platform": "Java",
+      "time_primary": 27940.012,
+      "time_display": "7h 45m 40s 12ms",
+      "date": "2026-10-18",
+      "players": [
+        "ScrambledMC"
+      ],
+      "seed": "-5033597457537676562",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "RSG"
+    },
     {
       "id": "m74vv25m",
       "weblink": "https://www.speedrun.com/mc/runs/m74vv25m",
@@ -1463,150 +1607,6 @@
       "verified": true,
       "version": "1.16.1",
       "seed_type": "RSG"
-    },
-    {
-      "id": "zxp3e8ey",
-      "weblink": "https://www.speedrun.com/mc/runs/zxp3e8ey",
-      "category": "All Advancements",
-      "platform": "Java",
-      "time_primary": 1343.668,
-      "time_display": "22m 23s 668ms",
-      "date": "2026-05-01",
-      "players": [
-        "Erchamion"
-      ],
-      "seed": "-619559134183837125",
-      "verified": true,
-      "version": "1.6.4",
-      "seed_type": "SSG"
-    },
-    {
-      "id": "y26g66wm",
-      "weblink": "https://www.speedrun.com/mc/runs/y26g66wm",
-      "category": "All Advancements",
-      "platform": "Java",
-      "time_primary": 1370.749,
-      "time_display": "22m 50s 749ms",
-      "date": "2026-04-30",
-      "players": [
-        "Erchamion"
-      ],
-      "seed": "-619559134183837125",
-      "verified": true,
-      "version": "1.6.4",
-      "seed_type": "SSG"
-    },
-    {
-      "id": "yl26j3rz",
-      "weblink": "https://www.speedrun.com/mc/runs/yl26j3rz",
-      "category": "All Advancements",
-      "platform": "Java",
-      "time_primary": 1160.07,
-      "time_display": "19m 20s 70ms",
-      "date": "2026-04-29",
-      "players": [
-        "SuperC"
-      ],
-      "seed": "-619559134183837125",
-      "verified": true,
-      "version": "1.6.4",
-      "seed_type": "SSG"
-    },
-    {
-      "id": "ydpjjxjy",
-      "weblink": "https://www.speedrun.com/mc/runs/ydpjjxjy",
-      "category": "All Advancements",
-      "platform": "Java",
-      "time_primary": 12186.917,
-      "time_display": "3h 23m 6s 917ms",
-      "date": "2026-04-27",
-      "players": [
-        "marieee"
-      ],
-      "seed": "-1175713463608337289",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "RSG"
-    },
-    {
-      "id": "ywor6j9m",
-      "weblink": "https://www.speedrun.com/mc/runs/ywor6j9m",
-      "category": "All Advancements",
-      "platform": "Java",
-      "time_primary": 1402.086,
-      "time_display": "23m 22s 86ms",
-      "date": "2026-04-27",
-      "players": [
-        "1imb"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.6.4",
-      "seed_type": "SSG"
-    },
-    {
-      "id": "y9g8v8vm",
-      "weblink": "https://www.speedrun.com/mc/runs/y9g8v8vm",
-      "category": "All Advancements",
-      "platform": "Java",
-      "time_primary": 1630.082,
-      "time_display": "27m 10s 82ms",
-      "date": "2026-04-27",
-      "players": [
-        "1imb"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.6.4",
-      "seed_type": "SSG"
-    },
-    {
-      "id": "yo8n9w5z",
-      "weblink": "https://www.speedrun.com/mc/runs/yo8n9w5z",
-      "category": "All Advancements",
-      "platform": "Java",
-      "time_primary": 1701.438,
-      "time_display": "28m 21s 438ms",
-      "date": "2026-04-26",
-      "players": [
-        "1imb"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.6.4",
-      "seed_type": "SSG"
-    },
-    {
-      "id": "mrwogndy",
-      "weblink": "https://www.speedrun.com/mc/runs/mrwogndy",
-      "category": "All Advancements",
-      "platform": "Java",
-      "time_primary": 5037.213,
-      "time_display": "1h 23m 57s 213ms",
-      "date": "2026-04-24",
-      "players": [
-        "1imb"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.6.4",
-      "seed_type": "RSG"
-    },
-    {
-      "id": "z02n0djm",
-      "weblink": "https://www.speedrun.com/mc/runs/z02n0djm",
-      "category": "All Advancements",
-      "platform": "Java",
-      "time_primary": 1473.399,
-      "time_display": "24m 33s 399ms",
-      "date": "2026-04-23",
-      "players": [
-        "Erchamion"
-      ],
-      "seed": "-619559134183837125",
-      "verified": true,
-      "version": "1.6.4",
-      "seed_type": "SSG"
     }
   ]
 }

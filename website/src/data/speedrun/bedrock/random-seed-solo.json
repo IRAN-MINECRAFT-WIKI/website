@@ -5,9 +5,297 @@
   "category_name": "Random Seed Solo",
   "category_slug": "random-seed-solo",
   "miscellaneous": false,
-  "fetched_at": "2026-10-28T02:31:15.764891+00:00",
+  "fetched_at": "2026-12-21T02:29:21.485290+00:00",
   "count": 100,
   "runs": [
+    {
+      "id": "zpjlrv8z",
+      "weblink": "https://www.speedrun.com/mcbe/runs/zpjlrv8z",
+      "category": "Random Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 92.667,
+      "time_display": "1m 32s 667ms",
+      "date": "2026-12-14",
+      "players": [
+        "Just_Avr"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "26.63",
+      "seed_type": null
+    },
+    {
+      "id": "yw9p1j2m",
+      "weblink": "https://www.speedrun.com/mcbe/runs/yw9p1j2m",
+      "category": "Random Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 68.16,
+      "time_display": "1m 8s 160ms",
+      "date": "2026-11-25",
+      "players": [
+        "V1np"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "26.62",
+      "seed_type": null
+    },
+    {
+      "id": "meq8kk0m",
+      "weblink": "https://www.speedrun.com/mcbe/runs/meq8kk0m",
+      "category": "Random Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 110.533,
+      "time_display": "1m 50s 533ms",
+      "date": "2026-11-25",
+      "players": [
+        "Just_Avr"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "26.62",
+      "seed_type": null
+    },
+    {
+      "id": "yw91212m",
+      "weblink": "https://www.speedrun.com/mcbe/runs/yw91212m",
+      "category": "Random Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 2.933,
+      "time_display": "2s 933ms",
+      "date": "2026-11-23",
+      "players": [
+        "Sammythehammy09"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "26.40",
+      "seed_type": null
+    },
+    {
+      "id": "m74r459m",
+      "weblink": "https://www.speedrun.com/mcbe/runs/m74r459m",
+      "category": "Random Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 1205.0,
+      "time_display": "20m 5s",
+      "date": "2026-11-12",
+      "players": [
+        "yuetex"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "26.62",
+      "seed_type": null
+    },
+    {
+      "id": "zqox52xy",
+      "weblink": "https://www.speedrun.com/mcbe/runs/zqox52xy",
+      "category": "Random Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 15615.0,
+      "time_display": "4h 20m 15s",
+      "date": "2026-11-11",
+      "players": [
+        "yuetex"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "26.62",
+      "seed_type": null
+    },
+    {
+      "id": "y44p0jdy",
+      "weblink": "https://www.speedrun.com/mcbe/runs/y44p0jdy",
+      "category": "Random Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 15615.0,
+      "time_display": "4h 20m 15s",
+      "date": "2026-11-11",
+      "players": [
+        "yuetex"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "26.62",
+      "seed_type": null
+    },
+    {
+      "id": "m34e2w4z",
+      "weblink": "https://www.speedrun.com/mcbe/runs/m34e2w4z",
+      "category": "Random Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 15615.0,
+      "time_display": "4h 20m 15s",
+      "date": "2026-11-11",
+      "players": [
+        "yuetex"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "26.62",
+      "seed_type": null
+    },
+    {
+      "id": "z5496lnm",
+      "weblink": "https://www.speedrun.com/mcbe/runs/z5496lnm",
+      "category": "Random Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 15615.0,
+      "time_display": "4h 20m 15s",
+      "date": "2026-11-11",
+      "players": [
+        "yuetex"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "26.62",
+      "seed_type": null
+    },
+    {
+      "id": "zxre5j5z",
+      "weblink": "https://www.speedrun.com/mcbe/runs/zxre5j5z",
+      "category": "Random Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 15615.0,
+      "time_display": "4h 20m 15s",
+      "date": "2026-11-11",
+      "players": [
+        "yuetex"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "26.62",
+      "seed_type": null
+    },
+    {
+      "id": "mrp350dz",
+      "weblink": "https://www.speedrun.com/mcbe/runs/mrp350dz",
+      "category": "Random Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 15615.0,
+      "time_display": "4h 20m 15s",
+      "date": "2026-11-11",
+      "players": [
+        "yuetex"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "26.62",
+      "seed_type": null
+    },
+    {
+      "id": "m74rveem",
+      "weblink": "https://www.speedrun.com/mcbe/runs/m74rveem",
+      "category": "Random Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 15615.0,
+      "time_display": "4h 20m 15s",
+      "date": "2026-11-11",
+      "players": [
+        "yuetex"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "26.62",
+      "seed_type": null
+    },
+    {
+      "id": "zqoxg65y",
+      "weblink": "https://www.speedrun.com/mcbe/runs/zqoxg65y",
+      "category": "Random Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 164.2,
+      "time_display": "2m 44s 200ms",
+      "date": "2026-11-08",
+      "players": [
+        "Just_Avr"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "26.60",
+      "seed_type": null
+    },
+    {
+      "id": "z5490ogm",
+      "weblink": "https://www.speedrun.com/mcbe/runs/z5490ogm",
+      "category": "Random Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 173.117,
+      "time_display": "2m 53s 117ms",
+      "date": "2026-11-08",
+      "players": [
+        "Just_Avr"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "26.60",
+      "seed_type": null
+    },
+    {
+      "id": "y24lde7z",
+      "weblink": "https://www.speedrun.com/mcbe/runs/y24lde7z",
+      "category": "Random Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 32299.0,
+      "time_display": "8h 58m 19s",
+      "date": "2026-11-07",
+      "players": [
+        "Madders_2020"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "26.60",
+      "seed_type": null
+    },
+    {
+      "id": "mknj2gxm",
+      "weblink": "https://www.speedrun.com/mcbe/runs/mknj2gxm",
+      "category": "Random Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 203.786,
+      "time_display": "3m 23s 786ms",
+      "date": "2026-11-07",
+      "players": [
+        "EXslvlt"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.17+",
+      "seed_type": null
+    },
+    {
+      "id": "zg00230m",
+      "weblink": "https://www.speedrun.com/mcbe/runs/zg00230m",
+      "category": "Random Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 68.833,
+      "time_display": "1m 8s 833ms",
+      "date": "2026-10-27",
+      "players": [
+        "krankk"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "Pre 1.16",
+      "seed_type": null
+    },
+    {
+      "id": "yw77ve2z",
+      "weblink": "https://www.speedrun.com/mcbe/runs/yw77ve2z",
+      "category": "Random Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 2.133,
+      "time_display": "2s 133ms",
+      "date": "2026-10-27",
+      "players": [
+        "krankk"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": null
+    },
     {
       "id": "y44034ky",
       "weblink": "https://www.speedrun.com/mcbe/runs/y44034ky",
@@ -529,7 +817,7 @@
       "time_display": "17s",
       "date": "2026-06-12",
       "players": [
-        "H4510"
+        "zinniia"
       ],
       "seed": null,
       "verified": true,
@@ -545,7 +833,7 @@
       "time_display": "44s 933ms",
       "date": "2026-06-12",
       "players": [
-        "H4510"
+        "zinniia"
       ],
       "seed": null,
       "verified": true,
@@ -561,7 +849,7 @@
       "time_display": "1m 3s 533ms",
       "date": "2026-06-12",
       "players": [
-        "H4510"
+        "zinniia"
       ],
       "seed": null,
       "verified": true,
@@ -929,7 +1217,7 @@
       "time_display": "3s 450ms",
       "date": "2026-03-11",
       "players": [
-        "H4510"
+        "zinniia"
       ],
       "seed": null,
       "verified": true,
@@ -1073,7 +1361,7 @@
       "time_display": "10s 300ms",
       "date": "2026-02-22",
       "players": [
-        "H4510"
+        "zinniia"
       ],
       "seed": null,
       "verified": true,
@@ -1297,7 +1585,7 @@
       "time_display": "10s 333ms",
       "date": "2026-01-19",
       "players": [
-        "H4510"
+        "zinniia"
       ],
       "seed": null,
       "verified": true,
@@ -1313,299 +1601,11 @@
       "time_display": "3s 433ms",
       "date": "2026-01-18",
       "players": [
-        "H4510"
+        "zinniia"
       ],
       "seed": null,
       "verified": true,
       "version": "Unsorted",
-      "seed_type": null
-    },
-    {
-      "id": "zx5x595m",
-      "weblink": "https://www.speedrun.com/mcbe/runs/zx5x595m",
-      "category": "Random Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 112.667,
-      "time_display": "1m 52s 667ms",
-      "date": "2026-01-09",
-      "players": [
-        "Just_Avr"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.21.131",
-      "seed_type": null
-    },
-    {
-      "id": "ydol14vz",
-      "weblink": "https://www.speedrun.com/mcbe/runs/ydol14vz",
-      "category": "Random Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 83.05,
-      "time_display": "1m 23s 50ms",
-      "date": "2026-01-07",
-      "players": [
-        "alimbis"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.21.121",
-      "seed_type": null
-    },
-    {
-      "id": "yj79pqdy",
-      "weblink": "https://www.speedrun.com/mcbe/runs/yj79pqdy",
-      "category": "Random Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 112.617,
-      "time_display": "1m 52s 617ms",
-      "date": "2026-01-06",
-      "players": [
-        "alimbis"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.21.121",
-      "seed_type": null
-    },
-    {
-      "id": "z17npl9z",
-      "weblink": "https://www.speedrun.com/mcbe/runs/z17npl9z",
-      "category": "Random Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 142.55,
-      "time_display": "2m 22s 550ms",
-      "date": "2026-01-06",
-      "players": [
-        "alimbis"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.21.121",
-      "seed_type": null
-    },
-    {
-      "id": "zp5x9wgy",
-      "weblink": "https://www.speedrun.com/mcbe/runs/zp5x9wgy",
-      "category": "Random Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 28.667,
-      "time_display": "28s 667ms",
-      "date": "2026-01-06",
-      "players": [
-        "alimbis"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.21.121",
-      "seed_type": null
-    },
-    {
-      "id": "y2rwp97m",
-      "weblink": "https://www.speedrun.com/mcbe/runs/y2rwp97m",
-      "category": "Random Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 142.5,
-      "time_display": "2m 22s 500ms",
-      "date": "2026-01-06",
-      "players": [
-        "Eyas"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.21.131",
-      "seed_type": null
-    },
-    {
-      "id": "zx5qxq8m",
-      "weblink": "https://www.speedrun.com/mcbe/runs/zx5qxq8m",
-      "category": "Random Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 24.033,
-      "time_display": "24s 33ms",
-      "date": "2026-01-01",
-      "players": [
-        "Nicollosses"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.21.131",
-      "seed_type": null
-    },
-    {
-      "id": "m320jlqy",
-      "weblink": "https://www.speedrun.com/mcbe/runs/m320jlqy",
-      "category": "Random Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 329.8,
-      "time_display": "5m 29s 800ms",
-      "date": "2026-01-02",
-      "players": [
-        "Nicollosses"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.17+",
-      "seed_type": null
-    },
-    {
-      "id": "yo50j4jz",
-      "weblink": "https://www.speedrun.com/mcbe/runs/yo50j4jz",
-      "category": "Random Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 1082.0,
-      "time_display": "18m 2s",
-      "date": "2025-12-30",
-      "players": [
-        "SanooHex"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.21.131",
-      "seed_type": null
-    },
-    {
-      "id": "yl5684kz",
-      "weblink": "https://www.speedrun.com/mcbe/runs/yl5684kz",
-      "category": "Random Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 138.083,
-      "time_display": "2m 18s 83ms",
-      "date": "2025-12-23",
-      "players": [
-        "WaterAndLoot"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.21.111",
-      "seed_type": null
-    },
-    {
-      "id": "yv5p56om",
-      "weblink": "https://www.speedrun.com/mcbe/runs/yv5p56om",
-      "category": "Random Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 206.25,
-      "time_display": "3m 26s 250ms",
-      "date": "2025-12-22",
-      "players": [
-        "Just_Avr"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "Pre 1.16",
-      "seed_type": null
-    },
-    {
-      "id": "y68285pz",
-      "weblink": "https://www.speedrun.com/mcbe/runs/y68285pz",
-      "category": "Random Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 140.15,
-      "time_display": "2m 20s 150ms",
-      "date": "2025-12-22",
-      "players": [
-        "Just_Avr"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "Pre 1.16",
-      "seed_type": null
-    },
-    {
-      "id": "yv5plrxm",
-      "weblink": "https://www.speedrun.com/mcbe/runs/yv5plrxm",
-      "category": "Random Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 19.667,
-      "time_display": "19s 667ms",
-      "date": "2025-12-21",
-      "players": [
-        "Just_Avr"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.16.0",
-      "seed_type": null
-    },
-    {
-      "id": "m7v2094m",
-      "weblink": "https://www.speedrun.com/mcbe/runs/m7v2094m",
-      "category": "Random Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 6.433,
-      "time_display": "6s 433ms",
-      "date": "2025-12-14",
-      "players": [
-        "alimbis"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.17.11",
-      "seed_type": null
-    },
-    {
-      "id": "m32l5k4y",
-      "weblink": "https://www.speedrun.com/mcbe/runs/m32l5k4y",
-      "category": "Random Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 10.083,
-      "time_display": "10s 83ms",
-      "date": "2025-12-12",
-      "players": [
-        "alimbis"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": null
-    },
-    {
-      "id": "y689go0z",
-      "weblink": "https://www.speedrun.com/mcbe/runs/y689go0z",
-      "category": "Random Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 222.767,
-      "time_display": "3m 42s 767ms",
-      "date": "2025-11-18",
-      "players": [
-        "NotKaan1907"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.21.111",
-      "seed_type": null
-    },
-    {
-      "id": "y9wn43vz",
-      "weblink": "https://www.speedrun.com/mcbe/runs/y9wn43vz",
-      "category": "Random Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 44.84,
-      "time_display": "44s 840ms",
-      "date": "2025-11-07",
-      "players": [
-        "Ast4"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.21.90",
-      "seed_type": null
-    },
-    {
-      "id": "yw5d013y",
-      "weblink": "https://www.speedrun.com/mcbe/runs/yw5d013y",
-      "category": "Random Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 7.467,
-      "time_display": "7s 467ms",
-      "date": "2025-10-26",
-      "players": [
-        "Just_Avr"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.17.30",
       "seed_type": null
     }
   ]

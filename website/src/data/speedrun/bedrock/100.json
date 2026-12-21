@@ -5,9 +5,25 @@
   "category_name": "100%",
   "category_slug": "100",
   "miscellaneous": false,
-  "fetched_at": "2026-10-28T02:31:15.764891+00:00",
+  "fetched_at": "2026-12-21T02:29:21.485290+00:00",
   "count": 100,
   "runs": [
+    {
+      "id": "y61peqpm",
+      "weblink": "https://www.speedrun.com/mcbe/runs/y61peqpm",
+      "category": "100%",
+      "platform": "Bedrock",
+      "time_primary": 7711.0,
+      "time_display": "2h 8m 31s",
+      "date": "2026-11-29",
+      "players": [
+        "Khalooody"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16",
+      "seed_type": "Set Seed"
+    },
     {
       "id": "yo8g37dz",
       "weblink": "https://www.speedrun.com/mcbe/runs/yo8g37dz",
@@ -1700,22 +1716,6 @@
       "date": "2020-12-31",
       "players": [
         "Battlecats59"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.16",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "ylo9xr2y",
-      "weblink": "https://www.speedrun.com/mcbe/runs/ylo9xr2y",
-      "category": "100%",
-      "platform": "Bedrock",
-      "time_primary": 68042.0,
-      "time_display": "18h 54m 2s",
-      "date": "2020-11-27",
-      "players": [
-        "arvin"
       ],
       "seed": null,
       "verified": true,
