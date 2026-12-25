@@ -5,7 +5,7 @@
   "category_name": "Co-op Any% Glitchless",
   "category_slug": "co-op-any-glitchless",
   "miscellaneous": false,
-  "fetched_at": "2026-12-24T03:36:23.117749+00:00",
+  "fetched_at": "2026-12-25T03:18:14.558546+00:00",
   "count": 100,
   "runs": [
     {
@@ -1694,24 +1694,6 @@
       "seed_type": "Set Seed"
     },
     {
-      "id": "z56je1ny",
-      "weblink": "https://www.speedrun.com/mcbe/runs/z56je1ny",
-      "category": "Co-op Any% Glitchless",
-      "platform": "Bedrock",
-      "time_primary": 4146.0,
-      "time_display": "1h 9m 6s",
-      "date": "2025-10-21",
-      "players": [
-        "x2sky",
-        "wayneypooo",
-        "dxshez"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.18-26.45",
-      "seed_type": "Random Seed"
-    },
-    {
       "id": "zx5kg4em",
       "weblink": "https://www.speedrun.com/mcbe/runs/zx5kg4em",
       "category": "Co-op Any% Glitchless",
@@ -1759,6 +1741,23 @@
       "players": [
         "CodyCrawlz",
         "Vitug3"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.18-26.45",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "mkr97nvz",
+      "weblink": "https://www.speedrun.com/mcbe/runs/mkr97nvz",
+      "category": "Co-op Any% Glitchless",
+      "platform": "Bedrock",
+      "time_primary": 1029.0,
+      "time_display": "17m 9s",
+      "date": "2025-10-05",
+      "players": [
+        "level7cr7",
+        "alexadidas07"
       ],
       "seed": null,
       "verified": true,
