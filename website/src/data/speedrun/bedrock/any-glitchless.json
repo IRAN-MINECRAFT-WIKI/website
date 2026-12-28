@@ -5,7 +5,7 @@
   "category_name": "Any% Glitchless",
   "category_slug": "any-glitchless",
   "miscellaneous": false,
-  "fetched_at": "2026-12-27T02:44:17.034430+00:00",
+  "fetched_at": "2026-12-28T03:07:28.430078+00:00",
   "count": 100,
   "runs": [
     {
@@ -55,6 +55,22 @@
       "verified": true,
       "version": "1.16",
       "seed_type": "Random Seed"
+    },
+    {
+      "id": "yj03rd3z",
+      "weblink": "https://www.speedrun.com/mcbe/runs/yj03rd3z",
+      "category": "Any% Glitchless",
+      "platform": "Bedrock",
+      "time_primary": 1123.0,
+      "time_display": "18m 43s",
+      "date": "2026-12-06",
+      "players": [
+        "Sandronnnnnn"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.18-26.45",
+      "seed_type": "Set Seed"
     },
     {
       "id": "y871nldz",
@@ -1586,22 +1602,6 @@
       "date": "2026-10-20",
       "players": [
         "Miuchi"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.18-26.45",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "y64w6l1m",
-      "weblink": "https://www.speedrun.com/mcbe/runs/y64w6l1m",
-      "category": "Any% Glitchless",
-      "platform": "Bedrock",
-      "time_primary": 1881.0,
-      "time_display": "31m 21s",
-      "date": "2026-10-19",
-      "players": [
-        "ddaa"
       ],
       "seed": null,
       "verified": true,
