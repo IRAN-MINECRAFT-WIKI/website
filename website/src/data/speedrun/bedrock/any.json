@@ -5,9 +5,25 @@
   "category_name": "Any%",
   "category_slug": "any",
   "miscellaneous": false,
-  "fetched_at": "2026-12-28T03:07:28.430078+00:00",
+  "fetched_at": "2026-12-29T04:48:43.382166+00:00",
   "count": 100,
   "runs": [
+    {
+      "id": "yd7526wy",
+      "weblink": "https://www.speedrun.com/mcbe/runs/yd7526wy",
+      "category": "Any%",
+      "platform": "Bedrock",
+      "time_primary": 77.067,
+      "time_display": "1m 17s 67ms",
+      "date": "2026-12-11",
+      "players": [
+        "12550821"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.2.13",
+      "seed_type": "Set Seed"
+    },
     {
       "id": "y9r57jny",
       "weblink": "https://www.speedrun.com/mcbe/runs/y9r57jny",
@@ -1590,22 +1606,6 @@
       "seed": null,
       "verified": true,
       "version": "1.2.13.60",
-      "seed_type": "Set Seed"
-    },
-    {
-      "id": "yw26dw3y",
-      "weblink": "https://www.speedrun.com/mcbe/runs/yw26dw3y",
-      "category": "Any%",
-      "platform": "Bedrock",
-      "time_primary": 116.45,
-      "time_display": "1m 56s 450ms",
-      "date": "2025-06-30",
-      "players": [
-        "CZX"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.2.13",
       "seed_type": "Set Seed"
     }
   ]

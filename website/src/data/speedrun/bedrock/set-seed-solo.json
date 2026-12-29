@@ -5,7 +5,7 @@
   "category_name": "Set Seed Solo",
   "category_slug": "set-seed-solo",
   "miscellaneous": false,
-  "fetched_at": "2026-12-28T03:07:28.430078+00:00",
+  "fetched_at": "2026-12-29T04:48:43.382166+00:00",
   "count": 100,
   "runs": [
     {
@@ -150,6 +150,38 @@
       "seed": null,
       "verified": true,
       "version": "1.17+",
+      "seed_type": null
+    },
+    {
+      "id": "yl8kjjnz",
+      "weblink": "https://www.speedrun.com/mcbe/runs/yl8kjjnz",
+      "category": "Set Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 205.75,
+      "time_display": "3m 25s 750ms",
+      "date": "2026-12-12",
+      "players": [
+        "AndiAmru"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "26.70",
+      "seed_type": null
+    },
+    {
+      "id": "zx127wky",
+      "weblink": "https://www.speedrun.com/mcbe/runs/zx127wky",
+      "category": "Set Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 46.72,
+      "time_display": "46s 720ms",
+      "date": "2026-12-10",
+      "players": [
+        "WymGon"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "26.62",
       "seed_type": null
     },
     {
@@ -1574,38 +1606,6 @@
       "seed": "-5941373808382257233",
       "verified": true,
       "version": "1.17+",
-      "seed_type": null
-    },
-    {
-      "id": "mknlne5m",
-      "weblink": "https://www.speedrun.com/mcbe/runs/mknlne5m",
-      "category": "Set Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 6.85,
-      "time_display": "6s 850ms",
-      "date": "2026-06-29",
-      "players": [
-        "eliterorr"
-      ],
-      "seed": "-2715291757005254693",
-      "verified": true,
-      "version": "26.32",
-      "seed_type": null
-    },
-    {
-      "id": "mrpj6p4z",
-      "weblink": "https://www.speedrun.com/mcbe/runs/mrpj6p4z",
-      "category": "Set Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 6.933,
-      "time_display": "6s 933ms",
-      "date": "2026-06-26",
-      "players": [
-        "JeromeJD"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "26.30",
       "seed_type": null
     }
   ]
