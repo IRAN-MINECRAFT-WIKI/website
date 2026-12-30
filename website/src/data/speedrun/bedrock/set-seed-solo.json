@@ -5,7 +5,7 @@
   "category_name": "Set Seed Solo",
   "category_slug": "set-seed-solo",
   "miscellaneous": false,
-  "fetched_at": "2026-12-29T04:48:43.382166+00:00",
+  "fetched_at": "2026-12-30T03:39:21.499890+00:00",
   "count": 100,
   "runs": [
     {
@@ -150,6 +150,22 @@
       "seed": null,
       "verified": true,
       "version": "1.17+",
+      "seed_type": null
+    },
+    {
+      "id": "y2oddjjm",
+      "weblink": "https://www.speedrun.com/mcbe/runs/y2oddjjm",
+      "category": "Set Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 21.233,
+      "time_display": "21s 233ms",
+      "date": "2026-12-14",
+      "players": [
+        "Milo_15"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "26.70",
       "seed_type": null
     },
     {
@@ -1590,22 +1606,6 @@
       "seed": null,
       "verified": true,
       "version": "1.19.2",
-      "seed_type": null
-    },
-    {
-      "id": "z5454lnm",
-      "weblink": "https://www.speedrun.com/mcbe/runs/z5454lnm",
-      "category": "Set Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 34.533,
-      "time_display": "34s 533ms",
-      "date": "2026-06-29",
-      "players": [
-        "eliterorr"
-      ],
-      "seed": "-5941373808382257233",
-      "verified": true,
-      "version": "1.17+",
       "seed_type": null
     }
   ]
