@@ -5,9 +5,25 @@
   "category_name": "Any% Glitchless",
   "category_slug": "any-glitchless",
   "miscellaneous": false,
-  "fetched_at": "2026-12-30T03:39:21.499890+00:00",
+  "fetched_at": "2026-12-31T03:48:39.834064+00:00",
   "count": 100,
   "runs": [
+    {
+      "id": "z1e398ry",
+      "weblink": "https://www.speedrun.com/mc/runs/z1e398ry",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 1770.524,
+      "time_display": "29m 30s 524ms",
+      "date": "2026-11-22",
+      "players": [
+        "areichi"
+      ],
+      "seed": "-8508448366367800825",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
     {
       "id": "zx1v8wey",
       "weblink": "https://www.speedrun.com/mc/runs/zx1v8wey",
@@ -55,6 +71,22 @@
       "verified": true,
       "version": "1.16.5",
       "seed_type": "Set Seed"
+    },
+    {
+      "id": "z0gw1wey",
+      "weblink": "https://www.speedrun.com/mc/runs/z0gw1wey",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 1058.824,
+      "time_display": "17m 38s 824ms",
+      "date": "2026-11-12",
+      "players": [
+        "HypedToj"
+      ],
+      "seed": "6592894568695095785",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
     },
     {
       "id": "zx19voky",
@@ -361,6 +393,38 @@
       "seed_type": "Random Seed"
     },
     {
+      "id": "z04v6rey",
+      "weblink": "https://www.speedrun.com/mc/runs/z04v6rey",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 1406.766,
+      "time_display": "23m 26s 766ms",
+      "date": "2026-11-08",
+      "players": [
+        "Peru_RTA"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "y845rwxz",
+      "weblink": "https://www.speedrun.com/mc/runs/y845rwxz",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 1307.294,
+      "time_display": "21m 47s 294ms",
+      "date": "2026-11-07",
+      "players": [
+        "goaTiii"
+      ],
+      "seed": "-3621336186829845130",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
       "id": "mrp3jp2z",
       "weblink": "https://www.speedrun.com/mc/runs/mrp3jp2z",
       "category": "Any% Glitchless",
@@ -489,6 +553,22 @@
       "seed_type": "Random Seed"
     },
     {
+      "id": "y9qrklvz",
+      "weblink": "https://www.speedrun.com/mc/runs/y9qrklvz",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 1543.349,
+      "time_display": "25m 43s 349ms",
+      "date": "2026-11-03",
+      "players": [
+        "ihann_yamio"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
       "id": "ylw8lq3z",
       "weblink": "https://www.speedrun.com/mc/runs/ylw8lq3z",
       "category": "Any% Glitchless",
@@ -505,6 +585,22 @@
       "seed_type": "Set Seed"
     },
     {
+      "id": "ylw8l42z",
+      "weblink": "https://www.speedrun.com/mc/runs/ylw8l42z",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 1028.934,
+      "time_display": "17m 8s 934ms",
+      "date": "2026-11-03",
+      "players": [
+        "shin_rikeigakari"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
       "id": "z04gjney",
       "weblink": "https://www.speedrun.com/mc/runs/z04gjney",
       "category": "Any% Glitchless",
@@ -516,6 +612,38 @@
         "Renaudmeow"
       ],
       "seed": "642083610107210235",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "z14eq4wz",
+      "weblink": "https://www.speedrun.com/mc/runs/z14eq4wz",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 870.531,
+      "time_display": "14m 30s 531ms",
+      "date": "2026-11-02",
+      "players": [
+        "ddrlevelasian"
+      ],
+      "seed": "645606575831797977",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "z54qe65m",
+      "weblink": "https://www.speedrun.com/mc/runs/z54qe65m",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 2079.772,
+      "time_display": "34m 39s 772ms",
+      "date": "2026-11-02",
+      "players": [
+        "Petidege"
+      ],
+      "seed": "2896190459961256791",
       "verified": true,
       "version": "1.16.1",
       "seed_type": "Random Seed"
@@ -569,6 +697,22 @@
       "seed_type": "Random Seed"
     },
     {
+      "id": "m74k71wm",
+      "weblink": "https://www.speedrun.com/mc/runs/m74k71wm",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 1261.82,
+      "time_display": "21m 1s 820ms",
+      "date": "2026-11-01",
+      "players": [
+        "jongong"
+      ],
+      "seed": "5767485137588298472",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
       "id": "zpejljry",
       "weblink": "https://www.speedrun.com/mc/runs/zpejljry",
       "category": "Any% Glitchless",
@@ -580,6 +724,22 @@
         "Ninrobo"
       ],
       "seed": "-8255782377081508244",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "ylw8vx2z",
+      "weblink": "https://www.speedrun.com/mc/runs/ylw8vx2z",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 1011.368,
+      "time_display": "16m 51s 368ms",
+      "date": "2026-11-01",
+      "players": [
+        "tawara_MCSR"
+      ],
+      "seed": null,
       "verified": true,
       "version": "1.16.1",
       "seed_type": "Random Seed"
@@ -617,6 +777,22 @@
       "seed_type": "Random Seed"
     },
     {
+      "id": "z54qj1gm",
+      "weblink": "https://www.speedrun.com/mc/runs/z54qj1gm",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 845.07,
+      "time_display": "14m 5s 70ms",
+      "date": "2026-10-31",
+      "players": [
+        "kairyu57"
+      ],
+      "seed": "1354023780188604360",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
       "id": "mrpg8g2z",
       "weblink": "https://www.speedrun.com/mc/runs/mrpg8g2z",
       "category": "Any% Glitchless",
@@ -649,6 +825,22 @@
       "seed_type": "Set Seed"
     },
     {
+      "id": "zqol658y",
+      "weblink": "https://www.speedrun.com/mc/runs/zqol658y",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 2459.523,
+      "time_display": "40m 59s 523ms",
+      "date": "2026-10-31",
+      "players": [
+        "Eno_0116"
+      ],
+      "seed": "-8716328638327773470",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
       "id": "zqol6j9y",
       "weblink": "https://www.speedrun.com/mc/runs/zqol6j9y",
       "category": "Any% Glitchless",
@@ -660,6 +852,22 @@
         "HiiKun_"
       ],
       "seed": "-2791864610009598483",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "zqoon41y",
+      "weblink": "https://www.speedrun.com/mc/runs/zqoon41y",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 1456.278,
+      "time_display": "24m 16s 278ms",
+      "date": "2026-10-27",
+      "players": [
+        "Tman968"
+      ],
+      "seed": "-9040412606360408796",
       "verified": true,
       "version": "1.16.1",
       "seed_type": "Random Seed"
@@ -697,6 +905,22 @@
       "seed_type": "Random Seed"
     },
     {
+      "id": "yvkkx56m",
+      "weblink": "https://www.speedrun.com/mc/runs/yvkkx56m",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 1158.535,
+      "time_display": "19m 18s 535ms",
+      "date": "2026-09-29",
+      "players": [
+        "srcd"
+      ],
+      "seed": "-491852794769854797",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
       "id": "m344j0wz",
       "weblink": "https://www.speedrun.com/mc/runs/m344j0wz",
       "category": "Any% Glitchless",
@@ -706,6 +930,22 @@
       "date": "2026-10-28",
       "players": [
         "Sawem"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "mrppvddz",
+      "weblink": "https://www.speedrun.com/mc/runs/mrppvddz",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 1432.891,
+      "time_display": "23m 52s 891ms",
+      "date": "2026-10-28",
+      "players": [
+        "yuukun0310"
       ],
       "seed": null,
       "verified": true,
@@ -743,6 +983,22 @@
       "verified": true,
       "version": "1.16.1",
       "seed_type": "Set Seed"
+    },
+    {
+      "id": "y644v9jm",
+      "weblink": "https://www.speedrun.com/mc/runs/y644v9jm",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 949.684,
+      "time_display": "15m 49s 684ms",
+      "date": "2026-10-28",
+      "players": [
+        "BLAST0615"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
     },
     {
       "id": "z144kv9z",
@@ -809,6 +1065,38 @@
       "seed_type": "Random Seed"
     },
     {
+      "id": "m344q4dz",
+      "weblink": "https://www.speedrun.com/mc/runs/m344q4dz",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 909.107,
+      "time_display": "15m 9s 107ms",
+      "date": "2026-10-21",
+      "players": [
+        "zelario12"
+      ],
+      "seed": "-1772071321539315645",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "y6442qpm",
+      "weblink": "https://www.speedrun.com/mc/runs/y6442qpm",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 3027.529,
+      "time_display": "50m 27s 529ms",
+      "date": "2026-10-27",
+      "players": [
+        "senidea"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
       "id": "y244g3jz",
       "weblink": "https://www.speedrun.com/mc/runs/y244g3jz",
       "category": "Any% Glitchless",
@@ -820,6 +1108,22 @@
         "SYUN120919"
       ],
       "seed": "-8554501493356879422",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "m744215m",
+      "weblink": "https://www.speedrun.com/mc/runs/m744215m",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 1661.401,
+      "time_display": "27m 41s 401ms",
+      "date": "2026-10-27",
+      "players": [
+        "Sylvyhy_"
+      ],
+      "seed": "-2569727571375211184",
       "verified": true,
       "version": "1.16.1",
       "seed_type": "Random Seed"
@@ -841,6 +1145,54 @@
       "seed_type": "Random Seed"
     },
     {
+      "id": "m344x6wz",
+      "weblink": "https://www.speedrun.com/mc/runs/m344x6wz",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 2431.969,
+      "time_display": "40m 31s 969ms",
+      "date": "2026-10-27",
+      "players": [
+        "Rhorev"
+      ],
+      "seed": "-8304991699041079423",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "zxrr89gz",
+      "weblink": "https://www.speedrun.com/mc/runs/zxrr89gz",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 1012.929,
+      "time_display": "16m 52s 929ms",
+      "date": "2026-10-27",
+      "players": [
+        "voidcuddlemitten"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "yoggpg5m",
+      "weblink": "https://www.speedrun.com/mc/runs/yoggpg5m",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 1350.289,
+      "time_display": "22m 30s 289ms",
+      "date": "2026-10-27",
+      "players": [
+        "Evelythe"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
       "id": "mknnknlm",
       "weblink": "https://www.speedrun.com/mc/runs/mknnknlm",
       "category": "Any% Glitchless",
@@ -852,6 +1204,70 @@
         "Flashdenn"
       ],
       "seed": null,
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "znll0l9y",
+      "weblink": "https://www.speedrun.com/mc/runs/znll0l9y",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 1402.962,
+      "time_display": "23m 22s 962ms",
+      "date": "2026-10-26",
+      "players": [
+        "Souta_0705"
+      ],
+      "seed": "2139200381978328113",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "zqoovn1y",
+      "weblink": "https://www.speedrun.com/mc/runs/zqoovn1y",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 2517.739,
+      "time_display": "41m 57s 739ms",
+      "date": "2026-10-26",
+      "players": [
+        "MapleSabre"
+      ],
+      "seed": "4960754476210498642",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "yjvv563y",
+      "weblink": "https://www.speedrun.com/mc/runs/yjvv563y",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 850.552,
+      "time_display": "14m 10s 552ms",
+      "date": "2026-10-26",
+      "players": [
+        "aoisame"
+      ],
+      "seed": "2641709967144449181",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "yvkko94m",
+      "weblink": "https://www.speedrun.com/mc/runs/yvkko94m",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 1594.689,
+      "time_display": "26m 34s 689ms",
+      "date": "2026-10-26",
+      "players": [
+        "Souta_0705"
+      ],
+      "seed": "4121650986162158616",
       "verified": true,
       "version": "1.16.1",
       "seed_type": "Random Seed"
@@ -889,6 +1305,22 @@
       "seed_type": "Random Seed"
     },
     {
+      "id": "m344r0dz",
+      "weblink": "https://www.speedrun.com/mc/runs/m344r0dz",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 2364.524,
+      "time_display": "39m 24s 524ms",
+      "date": "2026-10-26",
+      "players": [
+        "TeranPeter"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
       "id": "z544r0gm",
       "weblink": "https://www.speedrun.com/mc/runs/z544r0gm",
       "category": "Any% Glitchless",
@@ -916,6 +1348,70 @@
         "paukl"
       ],
       "seed": null,
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "yogg97dm",
+      "weblink": "https://www.speedrun.com/mc/runs/yogg97dm",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 898.828,
+      "time_display": "14m 58s 828ms",
+      "date": "2026-10-25",
+      "players": [
+        "JhorchM"
+      ],
+      "seed": "3776914338426869639",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "znllowly",
+      "weblink": "https://www.speedrun.com/mc/runs/znllowly",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 1440.174,
+      "time_display": "24m 0s 174ms",
+      "date": "2026-10-25",
+      "players": [
+        "SamD9"
+      ],
+      "seed": "-2980501953129783802",
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "m344554z",
+      "weblink": "https://www.speedrun.com/mc/runs/m344554z",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 1389.849,
+      "time_display": "23m 9s 849ms",
+      "date": "2026-10-25",
+      "players": [
+        "Aliencat38"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "zqoorl8y",
+      "weblink": "https://www.speedrun.com/mc/runs/zqoorl8y",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 1212.341,
+      "time_display": "20m 12s 341ms",
+      "date": "2026-10-24",
+      "players": [
+        "just_normal_GEO"
+      ],
+      "seed": "-4743764840200617699",
       "verified": true,
       "version": "1.16.1",
       "seed_type": "Random Seed"
@@ -980,6 +1476,38 @@
         "unicornbetrayal"
       ],
       "seed": null,
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "me55858m",
+      "weblink": "https://www.speedrun.com/mc/runs/me55858m",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 786.683,
+      "time_display": "13m 6s 683ms",
+      "date": "2026-10-25",
+      "players": [
+        "petery_"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16.1",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "zqoo3j1y",
+      "weblink": "https://www.speedrun.com/mc/runs/zqoo3j1y",
+      "category": "Any% Glitchless",
+      "platform": "Java",
+      "time_primary": 812.378,
+      "time_display": "13m 32s 378ms",
+      "date": "2026-10-25",
+      "players": [
+        "Crashbfan65"
+      ],
+      "seed": "2611658427535167565",
       "verified": true,
       "version": "1.16.1",
       "seed_type": "Random Seed"
@@ -1076,534 +1604,6 @@
         "Alfred77"
       ],
       "seed": "-5863299505301152152",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "y246lr6z",
-      "weblink": "https://www.speedrun.com/mc/runs/y246lr6z",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 525.078,
-      "time_display": "8m 45s 78ms",
-      "date": "2026-10-11",
-      "players": [
-        "Kubs0nekk"
-      ],
-      "seed": "-4657039369431807693",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "y84l5nnz",
-      "weblink": "https://www.speedrun.com/mc/runs/y84l5nnz",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 1278.882,
-      "time_display": "21m 18s 882ms",
-      "date": "2026-10-24",
-      "players": [
-        "obakota"
-      ],
-      "seed": "7522824008504376133",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "yog81p5m",
-      "weblink": "https://www.speedrun.com/mc/runs/yog81p5m",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 7715.921,
-      "time_display": "2h 8m 35s 921ms",
-      "date": "2026-10-24",
-      "players": [
-        "Urontea3231"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "yw7olqnz",
-      "weblink": "https://www.speedrun.com/mc/runs/yw7olqnz",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 2555.511,
-      "time_display": "42m 35s 511ms",
-      "date": "2026-10-24",
-      "players": [
-        "Eno_0116"
-      ],
-      "seed": "2915275499496617444",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "ylw2g3rz",
-      "weblink": "https://www.speedrun.com/mc/runs/ylw2g3rz",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 866.109,
-      "time_display": "14m 26s 109ms",
-      "date": "2026-10-24",
-      "players": [
-        "wandskape"
-      ],
-      "seed": "8475181513455463721",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "y44vdpdy",
-      "weblink": "https://www.speedrun.com/mc/runs/y44vdpdy",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 2198.086,
-      "time_display": "36m 38s 86ms",
-      "date": "2026-10-08",
-      "players": [
-        "22i2nidouzi"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "znl6nj9y",
-      "weblink": "https://www.speedrun.com/mc/runs/znl6nj9y",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 1999.324,
-      "time_display": "33m 19s 324ms",
-      "date": "2026-10-24",
-      "players": [
-        "kotaro_haru"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "z54nqedm",
-      "weblink": "https://www.speedrun.com/mc/runs/z54nqedm",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 1640.998,
-      "time_display": "27m 20s 998ms",
-      "date": "2026-10-24",
-      "players": [
-        "Souta_0705"
-      ],
-      "seed": "2990230581393029758",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "y9qgr62z",
-      "weblink": "https://www.speedrun.com/mc/runs/y9qgr62z",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 548.115,
-      "time_display": "9m 8s 115ms",
-      "date": "2026-10-24",
-      "players": [
-        "ShotaMK"
-      ],
-      "seed": "-1851349035671259762",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "y64w4w1m",
-      "weblink": "https://www.speedrun.com/mc/runs/y64w4w1m",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 1530.9,
-      "time_display": "25m 30s 900ms",
-      "date": "2026-10-21",
-      "players": [
-        "Skyblue2821"
-      ],
-      "seed": "-8052586214623298804",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "znl6lg8y",
-      "weblink": "https://www.speedrun.com/mc/runs/znl6lg8y",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 1030.128,
-      "time_display": "17m 10s 128ms",
-      "date": "2026-10-24",
-      "players": [
-        "latte_00"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "ylw2w0nz",
-      "weblink": "https://www.speedrun.com/mc/runs/ylw2w0nz",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 839.791,
-      "time_display": "13m 59s 791ms",
-      "date": "2026-10-23",
-      "players": [
-        "BananoweMasloo"
-      ],
-      "seed": "4867282722758421311",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "yw7oo13z",
-      "weblink": "https://www.speedrun.com/mc/runs/yw7oo13z",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 996.01,
-      "time_display": "16m 36s 10ms",
-      "date": "2026-10-23",
-      "players": [
-        "pikselarius"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "mknxre3m",
-      "weblink": "https://www.speedrun.com/mc/runs/mknxre3m",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 1260.211,
-      "time_display": "21m 0s 211ms",
-      "date": "2026-10-23",
-      "players": [
-        "ttkuilei"
-      ],
-      "seed": "1911114956526945367",
-      "verified": true,
-      "version": "26.3",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "ylw25vxz",
-      "weblink": "https://www.speedrun.com/mc/runs/ylw25vxz",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 773.265,
-      "time_display": "12m 53s 265ms",
-      "date": "2026-10-23",
-      "players": [
-        "TheToastedOne"
-      ],
-      "seed": "-3316682708444513896",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "m348vlqz",
-      "weblink": "https://www.speedrun.com/mc/runs/m348vlqz",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 860.328,
-      "time_display": "14m 20s 328ms",
-      "date": "2026-10-23",
-      "players": [
-        "sora210"
-      ],
-      "seed": "2970163985394638418",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "ylw2d2nz",
-      "weblink": "https://www.speedrun.com/mc/runs/ylw2d2nz",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 910.45,
-      "time_display": "15m 10s 450ms",
-      "date": "2026-10-22",
-      "players": [
-        "Fysix0"
-      ],
-      "seed": "9151123470652833614",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "zg01llvm",
-      "weblink": "https://www.speedrun.com/mc/runs/zg01llvm",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 1021.23,
-      "time_display": "17m 1s 230ms",
-      "date": "2026-10-22",
-      "players": [
-        "Mughal92"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "mknxqnxm",
-      "weblink": "https://www.speedrun.com/mc/runs/mknxqnxm",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 145.8,
-      "time_display": "2m 25s 800ms",
-      "date": "2026-10-22",
-      "players": [
-        "22i2nidouzi"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.16.5",
-      "seed_type": "Set Seed"
-    },
-    {
-      "id": "yw7on73z",
-      "weblink": "https://www.speedrun.com/mc/runs/yw7on73z",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 574.085,
-      "time_display": "9m 34s 85ms",
-      "date": "2026-10-22",
-      "players": [
-        "qtipp_ow"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "zxrpw4kz",
-      "weblink": "https://www.speedrun.com/mc/runs/zxrpw4kz",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 1327.376,
-      "time_display": "22m 7s 376ms",
-      "date": "2026-10-21",
-      "players": [
-        "JamesH123"
-      ],
-      "seed": "5906994557129709401",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "zqonj08y",
-      "weblink": "https://www.speedrun.com/mc/runs/zqonj08y",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 1846.985,
-      "time_display": "30m 46s 985ms",
-      "date": "2026-10-21",
-      "players": [
-        "umpetingeosc"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "26.3",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "y44vo3qy",
-      "weblink": "https://www.speedrun.com/mc/runs/y44vo3qy",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 744.607,
-      "time_display": "12m 24s 607ms",
-      "date": "2026-10-10",
-      "players": [
-        "Igorolo_"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "yog8l0dm",
-      "weblink": "https://www.speedrun.com/mc/runs/yog8l0dm",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 884.517,
-      "time_display": "14m 44s 517ms",
-      "date": "2026-10-21",
-      "players": [
-        "surya2807"
-      ],
-      "seed": "8594889789535687773",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "mknxdevm",
-      "weblink": "https://www.speedrun.com/mc/runs/mknxdevm",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 1561.196,
-      "time_display": "26m 1s 196ms",
-      "date": "2026-10-19",
-      "players": [
-        "Samcask"
-      ],
-      "seed": "8156874623829977825",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "yw7o6d9z",
-      "weblink": "https://www.speedrun.com/mc/runs/yw7o6d9z",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 2448.826,
-      "time_display": "40m 48s 826ms",
-      "date": "2026-10-21",
-      "players": [
-        "_silhoutte_"
-      ],
-      "seed": "-2969230642814851865",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "mrpw6g8z",
-      "weblink": "https://www.speedrun.com/mc/runs/mrpw6g8z",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 1150.031,
-      "time_display": "19m 10s 31ms",
-      "date": "2026-09-29",
-      "players": [
-        "Pelepa"
-      ],
-      "seed": "-2769145156000355675",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "ylw2epnz",
-      "weblink": "https://www.speedrun.com/mc/runs/ylw2epnz",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 1774.926,
-      "time_display": "29m 34s 926ms",
-      "date": "2026-10-20",
-      "players": [
-        "archcraft"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.21.10",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "y64w9q6m",
-      "weblink": "https://www.speedrun.com/mc/runs/y64w9q6m",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 904.014,
-      "time_display": "15m 4s 14ms",
-      "date": "2026-10-20",
-      "players": [
-        "ross17"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "y84ld0dz",
-      "weblink": "https://www.speedrun.com/mc/runs/y84ld0dz",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 866.209,
-      "time_display": "14m 26s 209ms",
-      "date": "2026-10-20",
-      "players": [
-        "ReadyOrNoT"
-      ],
-      "seed": "-7678045677256518714",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "y9qgn1vz",
-      "weblink": "https://www.speedrun.com/mc/runs/y9qgn1vz",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 1617.958,
-      "time_display": "26m 57s 958ms",
-      "date": "2026-10-17",
-      "players": [
-        "Lilleheimen"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "z54n3k5m",
-      "weblink": "https://www.speedrun.com/mc/runs/z54n3k5m",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 561.541,
-      "time_display": "9m 21s 541ms",
-      "date": "2026-10-19",
-      "players": [
-        "ATurtle"
-      ],
-      "seed": "-1566400099840745484",
-      "verified": true,
-      "version": "1.16.1",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "yvke9j4m",
-      "weblink": "https://www.speedrun.com/mc/runs/yvke9j4m",
-      "category": "Any% Glitchless",
-      "platform": "Java",
-      "time_primary": 576.382,
-      "time_display": "9m 36s 382ms",
-      "date": "2026-10-19",
-      "players": [
-        "inslyn"
-      ],
-      "seed": null,
       "verified": true,
       "version": "1.16.1",
       "seed_type": "Random Seed"
