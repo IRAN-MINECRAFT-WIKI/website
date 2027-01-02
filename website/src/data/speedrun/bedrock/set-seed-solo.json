@@ -5,9 +5,41 @@
   "category_name": "Set Seed Solo",
   "category_slug": "set-seed-solo",
   "miscellaneous": false,
-  "fetched_at": "2027-01-01T03:56:14.859877+00:00",
+  "fetched_at": "2027-01-02T03:37:12.901800+00:00",
   "count": 100,
   "runs": [
+    {
+      "id": "zqlg59xy",
+      "weblink": "https://www.speedrun.com/mcbe/runs/zqlg59xy",
+      "category": "Set Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 20.067,
+      "time_display": "20s 67ms",
+      "date": "2026-12-23",
+      "players": [
+        "Verdanttttt"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16.221",
+      "seed_type": null
+    },
+    {
+      "id": "m7k8nn9z",
+      "weblink": "https://www.speedrun.com/mcbe/runs/m7k8nn9z",
+      "category": "Set Seed Solo",
+      "platform": "Bedrock",
+      "time_primary": 30.383,
+      "time_display": "30s 383ms",
+      "date": "2026-12-22",
+      "players": [
+        "Verdanttttt"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16.100",
+      "seed_type": null
+    },
     {
       "id": "z5q0j8ez",
       "weblink": "https://www.speedrun.com/mcbe/runs/z5q0j8ez",
@@ -1574,38 +1606,6 @@
       "seed": null,
       "verified": true,
       "version": "1.18.30",
-      "seed_type": null
-    },
-    {
-      "id": "yvkg1nxm",
-      "weblink": "https://www.speedrun.com/mcbe/runs/yvkg1nxm",
-      "category": "Set Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 61.033,
-      "time_display": "1m 1s 33ms",
-      "date": "2026-07-01",
-      "players": [
-        "nilayMCgamer"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "26.32",
-      "seed_type": null
-    },
-    {
-      "id": "ydxq9vqz",
-      "weblink": "https://www.speedrun.com/mcbe/runs/ydxq9vqz",
-      "category": "Set Seed Solo",
-      "platform": "Bedrock",
-      "time_primary": 0.183,
-      "time_display": "0s 183ms",
-      "date": "2026-07-01",
-      "players": [
-        "alimbis"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.19.2",
       "seed_type": null
     }
   ]

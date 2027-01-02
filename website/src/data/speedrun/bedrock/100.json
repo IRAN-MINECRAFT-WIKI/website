@@ -5,7 +5,7 @@
   "category_name": "100%",
   "category_slug": "100",
   "miscellaneous": false,
-  "fetched_at": "2027-01-01T03:56:14.859877+00:00",
+  "fetched_at": "2027-01-02T03:37:12.901800+00:00",
   "count": 100,
   "runs": [
     {
@@ -92,30 +92,6 @@
       "seed": null,
       "verified": true,
       "version": "1.16",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "ydoqv4xz",
-      "weblink": "https://www.speedrun.com/mcbe/runs/ydoqv4xz",
-      "category": "100%",
-      "platform": "Bedrock",
-      "time_primary": 23328.0,
-      "time_display": "6h 28m 48s",
-      "date": "2025-09-09",
-      "players": [
-        "Khalooody",
-        "Slh",
-        "smitch",
-        "lol869",
-        "yuetex",
-        "guccigang",
-        "CZX",
-        "Ma_ehy",
-        "Parsphere"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.20",
       "seed_type": "Random Seed"
     },
     {
@@ -478,30 +454,6 @@
       "seed": null,
       "verified": true,
       "version": "1.16",
-      "seed_type": "Random Seed"
-    },
-    {
-      "id": "ywggok2z",
-      "weblink": "https://www.speedrun.com/mcbe/runs/ywggok2z",
-      "category": "100%",
-      "platform": "Bedrock",
-      "time_primary": 23181.0,
-      "time_display": "6h 26m 21s",
-      "date": "2023-07-04",
-      "players": [
-        "Khalooody",
-        "smitch",
-        "Slh",
-        "leezaard",
-        "yuetex",
-        "lol869",
-        "guccigang",
-        "I5489",
-        "[ph] ImmaLuke1521"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.17",
       "seed_type": "Random Seed"
     },
     {
@@ -1721,6 +1673,38 @@
       "verified": true,
       "version": "1.16",
       "seed_type": "Random Seed"
+    },
+    {
+      "id": "ylo9xr2y",
+      "weblink": "https://www.speedrun.com/mcbe/runs/ylo9xr2y",
+      "category": "100%",
+      "platform": "Bedrock",
+      "time_primary": 68042.0,
+      "time_display": "18h 54m 2s",
+      "date": "2020-11-27",
+      "players": [
+        "arvin"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16",
+      "seed_type": "Random Seed"
+    },
+    {
+      "id": "y8vqpewz",
+      "weblink": "https://www.speedrun.com/mcbe/runs/y8vqpewz",
+      "category": "100%",
+      "platform": "Bedrock",
+      "time_primary": 29998.0,
+      "time_display": "8h 19m 58s",
+      "date": "2021-01-09",
+      "players": [
+        "Battlecats59"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "1.16",
+      "seed_type": "Set Seed"
     }
   ]
 }

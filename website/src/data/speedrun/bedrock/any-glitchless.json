@@ -5,7 +5,7 @@
   "category_name": "Any% Glitchless",
   "category_slug": "any-glitchless",
   "miscellaneous": false,
-  "fetched_at": "2027-01-01T03:56:14.859877+00:00",
+  "fetched_at": "2027-01-02T03:37:12.901800+00:00",
   "count": 100,
   "runs": [
     {
@@ -133,7 +133,7 @@
       ],
       "seed": null,
       "verified": true,
-      "version": "26.50+",
+      "version": "1.18-26.45",
       "seed_type": "Random Seed"
     },
     {
@@ -953,22 +953,6 @@
       "seed_type": "Set Seed"
     },
     {
-      "id": "yowv9v7z",
-      "weblink": "https://www.speedrun.com/mcbe/runs/yowv9v7z",
-      "category": "Any% Glitchless",
-      "platform": "Bedrock",
-      "time_primary": 1022.0,
-      "time_display": "17m 2s",
-      "date": "2026-11-14",
-      "players": [
-        "SlimeWasFoundXD"
-      ],
-      "seed": null,
-      "verified": true,
-      "version": "1.18-26.45",
-      "seed_type": "Random Seed"
-    },
-    {
       "id": "znnw3jvz",
       "weblink": "https://www.speedrun.com/mcbe/runs/znnw3jvz",
       "category": "Any% Glitchless",
@@ -1607,6 +1591,22 @@
       "verified": true,
       "version": "1.18-26.45",
       "seed_type": "Random Seed"
+    },
+    {
+      "id": "me5drp8m",
+      "weblink": "https://www.speedrun.com/mcbe/runs/me5drp8m",
+      "category": "Any% Glitchless",
+      "platform": "Bedrock",
+      "time_primary": 1085.52,
+      "time_display": "18m 5s 520ms",
+      "date": "2026-10-24",
+      "players": [
+        "Glitchy52677"
+      ],
+      "seed": null,
+      "verified": true,
+      "version": "26.50+",
+      "seed_type": "Set Seed"
     }
   ]
 }
